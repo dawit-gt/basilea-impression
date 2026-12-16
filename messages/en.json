@@ -309,5 +309,47 @@
       "tooMany": "You have sent several requests recently. Please wait a while or call us.",
       "server": "Something went wrong on our side. Please try again or call us."
     }
+  },
+    "Featured": {
+    "eyebrow": "Selected work",
+    "title": "Selected projects",
+    "link": "All projects"
+  },
+  "Projects": {
+    "eyebrow": "Projects",
+    "title": "Our projects",
+    "intro": "A selection of our work. Every project begins with the client’s brief, the site, and the budget.",
+    "all": "All",
+    "filter": "Filter by category",
+    "empty": "Our projects will be published here soon.",
+    "view": "View project",
+    "back": "All projects",
+    "categories": {
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "renovation": "Renovation",
+      "interior": "Interior design",
+      "workshop": "Workshop",
+      "other": "Other"
+    },
+    "details": {
+      "category": "Category",
+      "location": "Location",
+      "year": "Year"
+    },
+    "beforeAfter": {
+      "title": "Before and after",
+      "before": "Before",
+      "after": "After",
+      "slider": "Drag to compare the before and after photos"
+    },
+    "gallery": {
+      "title": "Gallery",
+      "open": "Open photo",
+      "dialog": "Photo viewer",
+      "close": "Close",
+      "prev": "Previous photo",
+      "next": "Next photo"
+    }
   }
 }

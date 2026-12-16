@@ -2,6 +2,10 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SITE } from "@/lib/site";
 import Section from "@/components/Section";
+import ProjectCard from "@/components/projects/ProjectCard";
+import { getFeaturedProjects } from "@/lib/public-projects";
+
+export const revalidate = 60;
 
 const SERVICES = [
   "architecture",
@@ -17,6 +21,8 @@ const btnGold =
   "inline-flex min-h-12 items-center bg-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873]";
 const btnLine =
   "inline-flex min-h-12 items-center border border-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold hover:text-ink";
+const more =
+  "mt-8 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]";
 
 export default async function Home({
   params,
@@ -28,6 +34,16 @@ export default async function Home({
 
   const t = await getTranslations("Home");
   const c = await getTranslations("Common");
+  const f = await getTranslations("Featured");
+  const p = await getTranslations("Projects");
+
+  // The featured strip is optional: if the database is unreachable, skip it
+  let featured: Awaited<ReturnType<typeof getFeaturedProjects>> = [];
+  try {
+    featured = await getFeaturedProjects(locale, 3);
+  } catch {
+    featured = [];
+  }
 
   return (
     <>
@@ -53,10 +69,7 @@ export default async function Home({
       {/* Who we are */}
       <Section alt eyebrow={t("who.eyebrow")} title={t("who.title")}>
         <p className="max-w-[70ch] text-soft">{t("who.body")}</p>
-        <Link
-          href="/about"
-          className="mt-6 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
-        >
+        <Link href="/about" className={`${more} mt-6`}>
           {t("who.link")} →
         </Link>
       </Section>
@@ -81,17 +94,34 @@ export default async function Home({
             </p>
           </div>
         </div>
-        <Link
-          href="/services"
-          className="mt-8 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
-        >
+        <Link href="/services" className={more}>
           {t("services.link")} →
         </Link>
       </Section>
 
+      {/* Selected projects */}
+      {featured.length > 0 && (
+        <Section alt eyebrow={f("eyebrow")} title={f("title")}>
+          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((proj) => (
+              <ProjectCard
+                key={proj.id}
+                project={{
+                  ...proj,
+                  categoryLabel: p(`categories.${proj.category}`),
+                }}
+                viewLabel={p("view")}
+              />
+            ))}
+          </div>
+          <Link href="/projects" className={more}>
+            {f("link")} →
+          </Link>
+        </Section>
+      )}
+
       {/* Process */}
       <Section
-        alt
         eyebrow={t("process.eyebrow")}
         title={t("process.title")}
         intro={t("process.intro")}
@@ -106,16 +136,13 @@ export default async function Home({
             </li>
           ))}
         </ol>
-        <Link
-          href="/process"
-          className="mt-10 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
-        >
+        <Link href="/process" className={`${more} mt-10`}>
           {t("process.cta")} →
         </Link>
       </Section>
 
       {/* Why Basilea */}
-      <Section eyebrow={t("why.eyebrow")} title={t("why.title")}>
+      <Section alt eyebrow={t("why.eyebrow")} title={t("why.title")}>
         <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
           {WHY.map((k) => (
             <li key={k} className="border-l-2 border-gold pl-5 text-soft">
@@ -123,16 +150,13 @@ export default async function Home({
             </li>
           ))}
         </ul>
-        <Link
-          href="/why-basilea"
-          className="mt-10 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
-        >
+        <Link href="/why-basilea" className={`${more} mt-10`}>
           {t("why.link")} →
         </Link>
       </Section>
 
       {/* Closing call to action */}
-      <section className="border-t border-hair bg-graphite">
+      <section className="border-t border-hair bg-ink">
         <div className="mx-auto max-w-[1280px] px-5 py-16 text-center lg:px-12 lg:py-24">
           <h2 className="mx-auto max-w-[20ch] text-[clamp(2rem,5vw,3.4rem)]">
             {t("cta.title")}

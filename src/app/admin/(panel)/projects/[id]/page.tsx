@@ -4,7 +4,9 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { UUID_RE } from "@/lib/admin-config";
 import { PROJECT_STATUS_LABEL } from "@/lib/projects";
 import ProjectForm from "../ProjectForm";
+import { deleteProject } from "../media-actions";
 import { setProjectStatus, updateProject } from "../actions";
+import MediaSection from "./MediaSection";
 
 function StatusButton({
   id,
@@ -50,6 +52,13 @@ export default async function EditProjectPage({
     .eq("id", id)
     .maybeSingle();
   if (!p) notFound();
+
+  const { data: images } = await supabase
+    .from("project_images")
+    .select("id, path, role, alt_en")
+    .eq("project_id", id)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
 
   const initial: Record<string, string> = {
     titleEn: p.title_en ?? "",
@@ -106,6 +115,39 @@ export default async function EditProjectPage({
         initial={initial}
         submitLabel="Save changes"
       />
+
+      <MediaSection
+        projectId={id}
+        coverPath={p.cover_path}
+        images={images ?? []}
+      />
+
+      {p.status === "ARCHIVED" && (
+        <section className="mt-14 border border-[#ff9b8a] p-6">
+          <h2 className="text-[1.6rem]">Delete permanently</h2>
+          <p className="mb-4 mt-2 text-sm text-soft">
+            This removes the project and all its photos. It cannot be undone.
+            Type DELETE to confirm.
+          </p>
+          <form action={deleteProject} className="flex flex-wrap gap-3">
+            <input type="hidden" name="id" value={id} />
+            <input
+              name="confirm"
+              required
+              pattern="DELETE"
+              autoComplete="off"
+              aria-label="Type DELETE to confirm"
+              className="min-h-12 border border-hair bg-ink px-4 text-paper focus:border-[#ff9b8a]"
+            />
+            <button
+              type="submit"
+              className="min-h-12 border border-[#ff9b8a] px-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff9b8a] hover:bg-[#ff9b8a] hover:text-ink"
+            >
+              Delete project
+            </button>
+          </form>
+        </section>
+      )}
     </div>
   );
 }

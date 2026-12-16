@@ -1,34 +1,36 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
 
 const link = "block text-sm text-silver transition-colors hover:text-gold";
 const heading =
   "mb-3.5 block text-xs font-medium uppercase tracking-[0.24em] text-gold";
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations("Footer");
+  const nav = await getTranslations("Nav");
+  const c = await getTranslations("Common");
+
   return (
     <footer className="border-t border-hair bg-ink">
       <div className="mx-auto grid max-w-[1280px] gap-9 px-5 pb-24 pt-14 lg:grid-cols-[2fr_1fr_1.4fr] lg:px-12 lg:pb-12 lg:pt-[72px]">
         <div>
           <b className={heading}>Basilea Impressions</b>
-          <p className="max-w-[40ch] text-sm text-silver">
-            Architectural and interior design and design-build execution in{" "}
-            {SITE.address}.
-          </p>
-          <p className="font-serif text-xl italic text-soft">{SITE.tagline}</p>
+          <p className="max-w-[40ch] text-sm text-silver">{t("description")}</p>
+          <p className="font-serif text-xl italic text-soft">{c("tagline")}</p>
         </div>
 
         <div>
-          <b className={heading}>Explore</b>
+          <b className={heading}>{t("explore")}</b>
           {NAV.filter((n) => n.href !== "/").map((n) => (
             <Link key={n.href} href={n.href} className={link}>
-              {n.label}
+              {nav(n.key)}
             </Link>
           ))}
         </div>
 
         <div>
-          <b className={heading}>Contact</b>
+          <b className={heading}>{t("contact")}</b>
           {SITE.phones.map((p) => (
             <a key={p.href} href={p.href} className={link}>
               {p.label}
@@ -43,9 +45,7 @@ export default function Footer() {
             <a href={SITE.instagram} className={link}>Instagram</a>
             <a href={SITE.tiktok} className={link}>TikTok</a>
           </div>
-          <p className="mt-4 text-sm text-silver">
-            © 2026 Basilea Impressions. {SITE.registered}.
-          </p>
+          <p className="mt-4 text-sm text-silver">{t("rights")}</p>
         </div>
       </div>
     </footer>

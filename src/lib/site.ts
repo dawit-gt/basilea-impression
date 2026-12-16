@@ -1,6 +1,4 @@
 export const SITE = {
-  name: "Basilea Impressions",
-  tagline: "Let’s put our impressions on your space!",
   email: "basileaimpressions@gmail.com",
   // First number is the primary one
   phones: [
@@ -13,17 +11,15 @@ export const SITE = {
   instagram:
     "https://www.instagram.com/basilea_impressions?knvt=ZDNlZDc0MzIxNw==",
   tiktok: "https://www.tiktok.com/@basilea.impressions?_r=1&_t=ZS-9C6ohIl0L15",
-  address: "Addis Ababa, Ethiopia",
-  registered: "Registered as Basilea Impression Trading PLC",
 };
 
 export const NAV = [
-  { href: "/", label: "Home", desktop: false },
-  { href: "/services", label: "Services", desktop: true },
-  { href: "/projects", label: "Projects", desktop: true },
-  { href: "/showcase", label: "Showcase", desktop: true },
-  { href: "/process", label: "Process", desktop: true },
-  { href: "/about", label: "About", desktop: true },
-  { href: "/why-basilea", label: "Why Basilea", desktop: true },
-  { href: "/contact", label: "Contact", desktop: true },
+  { href: "/", key: "home", desktop: false },
+  { href: "/services", key: "services", desktop: true },
+  { href: "/projects", key: "projects", desktop: true },
+  { href: "/showcase", key: "showcase", desktop: true },
+  { href: "/process", key: "process", desktop: true },
+  { href: "/about", key: "about", desktop: true },
+  { href: "/why-basilea", key: "why", desktop: true },
+  { href: "/contact", key: "contact", desktop: true },
 ];

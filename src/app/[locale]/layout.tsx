@@ -1,0 +1,98 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  Cormorant_Garamond,
+  Montserrat,
+  Noto_Sans_Ethiopic,
+  Noto_Serif_Ethiopic,
+} from "next/font/google";
+import "../globals.css";
+import { routing } from "@/i18n/routing";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import CallButton from "@/components/CallButton";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-cormorant",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-montserrat",
+});
+
+const notoSerifEthiopic = Noto_Serif_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-noto-serif-ethiopic",
+});
+
+const notoSansEthiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-noto-sans-ethiopic",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Meta" });
+
+  return {
+    title: { default: t("title"), template: "%s | Basilea Impressions" },
+    description: t("description"),
+    alternates: { languages: { en: "/en", am: "/am" } },
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  const t = await getTranslations("Common");
+
+  return (
+    <html
+      lang={locale}
+      className={`${cormorant.variable} ${montserrat.variable} ${notoSerifEthiopic.variable} ${notoSansEthiopic.variable}`}
+    >
+      <body>
+        <NextIntlClientProvider>
+          <a
+            href="#main"
+            className="absolute left-2 top-2 z-[100] -translate-y-20 bg-gold px-4 py-2 text-ink focus:translate-y-0"
+          >
+            {t("skip")}
+          </a>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <CallButton />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

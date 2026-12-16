@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { SITE } from "@/lib/site";
 
 export default function CallButton() {
   const [open, setOpen] = useState(false);
+  const c = useTranslations("Common");
 
   return (
     <div className="fixed bottom-3.5 right-3.5 z-[60] lg:hidden">
@@ -31,7 +33,7 @@ export default function CallButton() {
         onClick={() => setOpen(!open)}
         className="ml-auto flex min-h-12 items-center bg-gold px-[22px] text-xs font-semibold uppercase tracking-[0.2em] text-ink shadow-lg"
       >
-        {open ? "Close" : "Call"}
+        {open ? c("close") : c("call")}
       </button>
     </div>
   );

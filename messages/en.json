@@ -1,0 +1,35 @@
+{
+  "Meta": {
+    "title": "Basilea Impressions | Architecture & Interior Design, Addis Ababa",
+    "description": "Architect-led architectural design, interior design and design-build execution in Addis Ababa, Ethiopia."
+  },
+  "Nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "showcase": "Showcase",
+    "process": "Process",
+    "about": "About",
+    "why": "Why Basilea",
+    "contact": "Contact"
+  },
+  "Common": {
+    "menu": "Menu",
+    "close": "Close",
+    "call": "Call",
+    "startProject": "Start a project",
+    "skip": "Skip to content",
+    "tagline": "Let’s put our impressions on your space!"
+  },
+  "Footer": {
+    "explore": "Explore",
+    "contact": "Contact",
+    "description": "Architectural and interior design and design-build execution in Addis Ababa, Ethiopia.",
+    "rights": "© 2026 Basilea Impressions. Registered as Basilea Impression Trading PLC."
+  },
+  "Home": {
+    "eyebrow": "Architectural & Interior Design • Design-Build",
+    "title": "Let’s put our impressions on your space.",
+    "body": "One architect-led team, from the first concept to final handover. We design it, and we build it."
+  }
+}

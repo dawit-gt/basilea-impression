@@ -1,3 +1,4 @@
+
 {
   "Meta": {
     "title": "Basilea Impressions | Architecture & Interior Design, Addis Ababa",
@@ -90,6 +91,38 @@
     "cta": {
       "title": "Let’s put our impressions on your space!",
       "body": "We welcome the opportunity to discuss your project."
+    }
+  },
+  "Services": {
+    "eyebrow": "Services",
+    "title": "Our services",
+    "intro": "A complete design-and-build service, giving our clients a single accountable partner from the first concept through to final handover.",
+    "ask": "Ask about this service"
+  },
+  "Process": {
+    "eyebrow": "Our process",
+    "title": "Our process",
+    "intro": "Every project follows five clear phases, so that clients always know where they stand and what comes next.",
+    "phase": "Phase",
+    "p1": {
+      "title": "Pre-Design & Context Analysis",
+      "text": "The foundation of every project. We study the site — its orientation, climate, topography, and views — and its context, including surrounding buildings, history, and zoning. Together with the client, we define the program: functional needs, budget, and timeline."
+    },
+    "p2": {
+      "title": "Schematic (Concept) Design",
+      "text": "We translate the program and site analysis into initial concepts, exploring form, space, massing, and circulation through sketches, diagrams, and simple models. The aim is a clear organizing idea that answers the project’s core challenges and opportunities."
+    },
+    "p3": {
+      "title": "Design Development",
+      "text": "The chosen concept is refined and made concrete. Structure, materials, and building systems are integrated, and the design is detailed through plans, elevations, and sections. Scale, proportion, and rhythm are fine-tuned, and the relationship between light and material is carefully studied."
+    },
+    "p4": {
+      "title": "Construction Documents",
+      "text": "The design becomes a precise set of instructions for construction. We produce technical drawings and specifications that define every detail, from structural connections to finish schedules, coordinated rigorously so that the design is buildable and meets all codes and regulations."
+    },
+    "p5": {
+      "title": "Construction & Handover",
+      "text": "As a design-build firm, the team that designed your project also delivers it. We manage construction on site, review materials and submittals, respond to questions as they arise, and carry out regular site inspections, safeguarding the integrity of the original design through to final handover."
     }
   }
 }

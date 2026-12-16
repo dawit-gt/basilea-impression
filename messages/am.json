@@ -1,4 +1,3 @@
-
 {
   "Meta": {
     "title": "ባሲሊያ ኢምፕሬሽንስ | የሕንፃና የውስጥ ዲዛይን፣ አዲስ አበባ",
@@ -225,5 +224,90 @@
   "Why": {
     "eyebrow": "ለምን ባሲሊያ",
     "title": "ለምን ባሲሊያ ኢምፕሬሽንስ"
+  },
+  "Contact": {
+    "eyebrow": "አግኙን",
+    "title": "ስለ ፕሮጀክትዎ እንነጋገር",
+    "intro": "ስለ ፕሮጀክትዎ ለመወያየት ዝግጁዎች ነን። ጥያቄ ይላኩ ወይም የዋጋ ጥያቄ ያቅርቡ፤ ቡድናችን ይመልስልዎታል።",
+    "details": {
+      "phone": "ስልክ",
+      "email": "ኢሜይል",
+      "social": "ይጻፉልን፣ ይከተሉን",
+      "address": "አዲስ አበባ፣ ኢትዮጵያ"
+    },
+    "tabs": {
+      "label": "የጥያቄ አይነት",
+      "inquiry": "የፕሮጀክት ጥያቄ",
+      "quote": "የዋጋ ጥያቄ"
+    },
+    "optional": "አማራጭ",
+    "choose": "ይምረጡ…",
+    "fields": {
+      "fullName": "ሙሉ ስም",
+      "phone": "ስልክ ቁጥር",
+      "email": "ኢሜይል",
+      "projectType": "የፕሮጀክት አይነት",
+      "projectLocation": "የፕሮጀክት ቦታ",
+      "message": "ስለ ፕሮጀክትዎ ይንገሩን",
+      "preferredContact": "የሚመርጡት የመገናኛ መንገድ",
+      "projectCategory": "የፕሮጀክት ምድብ",
+      "propertyType": "የንብረት አይነት",
+      "approximateSize": "ግምታዊ መጠን",
+      "location": "ቦታ",
+      "services": "የሚፈልጓቸው አገልግሎቶች",
+      "budgetRange": "የበጀት ክልል",
+      "description": "የፕሮጀክት መግለጫ"
+    },
+    "hints": {
+      "phone": "ከኢትዮጵያ ውጭ ከሆኑ የሀገር ኮድ ያክሉ።",
+      "approximateSize": "ለምሳሌ 120 ካሬ ሜትር።",
+      "budgetRange": "ክልል ያካፍሉ ወይም ባዶ ይተዉ።"
+    },
+    "options": {
+      "projectType": {
+        "residential": "መኖሪያ",
+        "commercial": "ንግድ",
+        "renovation": "እድሳት",
+        "interior": "የውስጥ ዲዛይን",
+        "other": "ሌላ"
+      },
+      "contactMethod": {
+        "phone": "ስልክ ጥሪ",
+        "whatsapp": "ዋትስአፕ",
+        "telegram": "ቴሌግራም",
+        "email": "ኢሜይል"
+      },
+      "propertyType": {
+        "villa": "ቪላ / ቤት",
+        "apartment": "አፓርትመንት",
+        "office": "ቢሮ",
+        "retail": "ሱቅ / ንግድ ቤት",
+        "hospitality": "ምግብ ቤት / ሆቴል",
+        "other": "ሌላ"
+      }
+    },
+    "privacy": "የሚልኩልንን መረጃ ለጥያቄዎ ምላሽ ለመስጠት ብቻ እንጠቀማለን። መረጃው የሚደርሰው ለባሲሊያ ኢምፕሬሽንስ ቡድን ነው። ስለ መረጃዎ ለመጠየቅ ይደውሉልን ወይም ኢሜይል ይላኩልን።",
+    "submit": {
+      "inquiry": "ጥያቄ ላክ",
+      "quote": "የዋጋ ጥያቄ አቅርብ",
+      "sending": "በመላክ ላይ…"
+    },
+    "success": {
+      "inquiryTitle": "አመሰግናለን። ጥያቄዎ ደርሶናል።",
+      "quoteTitle": "አመሰግናለን። የዋጋ ጥያቄዎ ደርሶናል።",
+      "body": "ቡድናችን በቅርቡ ያነጋግርዎታል።",
+      "again": "ሌላ ላክ"
+    },
+    "errors": {
+      "required": "እባክዎ ይህን ቦታ ይሙሉ።",
+      "phone": "ትክክለኛ ስልክ ቁጥር ያስገቡ።",
+      "emailInvalid": "ትክክለኛ ኢሜይል ያስገቡ።",
+      "tooLong": "ይህ በጣም ረጅም ነው።",
+      "short": "እባክዎ ትንሽ ተጨማሪ ይጻፉ (ቢያንስ 10 ቁምፊዎች)።",
+      "servicesRequired": "ቢያንስ አንድ አገልግሎት ይምረጡ።",
+      "form": "እባክዎ ምልክት የተደረገባቸውን ቦታዎች ያስተካክሉ።",
+      "tooMany": "በቅርቡ ብዙ ጥያቄዎችን ልከዋል። እባክዎ ጥቂት ቆይተው ይሞክሩ ወይም ይደውሉልን።",
+      "server": "በእኛ በኩል ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ ወይም ይደውሉልን።"
+    }
   }
 }

@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { requireAdmin } from "@/lib/admin-auth";
+import { signOut } from "./actions";
+
+const navLink =
+  "py-2 text-xs font-medium uppercase tracking-[0.18em] text-soft transition-colors hover:text-gold";
+
+export default async function PanelLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const { admin, user } = await requireAdmin();
+
+  return (
+    <div className="min-h-screen">
+      <header className="border-b border-hair bg-ink">
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4">
+          <Link href="/admin" className="block">
+            <b className="font-serif text-2xl font-semibold tracking-[0.06em] text-gold">
+              BASILEA
+            </b>
+            <span className="ml-3 text-[10px] tracking-[0.4em] text-silver">
+              ADMIN
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Admin"
+            className="flex flex-wrap items-center gap-x-6"
+          >
+            <Link href="/admin" className={navLink}>
+              Overview
+            </Link>
+            <Link href="/admin/projects" className={navLink}>
+              Projects
+            </Link>
+            <Link href="/admin/inquiries" className={navLink}>
+              Inquiries
+            </Link>
+            <Link href="/admin/quotations" className={navLink}>
+              Quotations
+            </Link>
+            <form action={signOut}>
+              <button type="submit" className={navLink}>
+                Sign out
+              </button>
+            </form>
+          </nav>
+        </div>
+        <p className="mx-auto max-w-[1100px] px-5 pb-2 text-xs text-silver">
+          Signed in as {admin.full_name ?? user.email}
+        </p>
+      </header>
+
+      <main className="mx-auto max-w-[1100px] px-5 py-10">{children}</main>
+    </div>
+  );
+}

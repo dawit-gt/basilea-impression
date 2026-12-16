@@ -351,5 +351,33 @@
       "prev": "Previous photo",
       "next": "Next photo"
     }
+  },
+    "Showcase": {
+    "eyebrow": "Showcase",
+    "title": "Showcase",
+    "intro": "Photos and videos of our work.",
+    "all": "All",
+    "filter": "Filter by category",
+    "typeFilter": "Filter by type",
+    "photos": "Photos",
+    "videos": "Videos",
+    "video": "Video",
+    "empty": "Our photos and videos will be shared here soon.",
+    "noMatch": "Nothing matches this filter yet.",
+    "showMore": "Show more",
+    "dialog": "Showcase viewer",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "noThumb": "No preview available.",
+    "categories": {
+      "residential": "Residential",
+      "commercial": "Commercial",
+      "renovation": "Renovation",
+      "interior": "Interior design",
+      "workshop": "Workshop",
+      "in_progress": "In progress",
+      "before_after": "Before & after"
+    }
   }
 }

@@ -351,5 +351,33 @@
       "prev": "ቀዳሚ ፎቶ",
       "next": "ቀጣይ ፎቶ"
     }
+  },
+    "Showcase": {
+    "eyebrow": "ማሳያ",
+    "title": "ማሳያ",
+    "intro": "የሥራዎቻችን ፎቶዎችና ቪዲዮዎች።",
+    "all": "ሁሉም",
+    "filter": "በምድብ አጣራ",
+    "typeFilter": "በአይነት አጣራ",
+    "photos": "ፎቶዎች",
+    "videos": "ቪዲዮዎች",
+    "video": "ቪዲዮ",
+    "empty": "ፎቶዎቻችንና ቪዲዮዎቻችን በቅርቡ እዚህ ይቀርባሉ።",
+    "noMatch": "ከዚህ ማጣሪያ ጋር የሚዛመድ ገና የለም።",
+    "showMore": "ተጨማሪ አሳይ",
+    "dialog": "የማሳያ መመልከቻ",
+    "close": "ዝጋ",
+    "prev": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "noThumb": "ቅድመ እይታ የለም።",
+    "categories": {
+      "residential": "መኖሪያ",
+      "commercial": "ንግድ",
+      "renovation": "እድሳት",
+      "interior": "የውስጥ ዲዛይን",
+      "workshop": "ወርክሾፕ",
+      "in_progress": "በሂደት ላይ",
+      "before_after": "በፊትና በኋላ"
+    }
   }
 }

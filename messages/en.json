@@ -124,5 +124,106 @@
       "title": "Construction & Handover",
       "text": "As a design-build firm, the team that designed your project also delivers it. We manage construction on site, review materials and submittals, respond to questions as they arise, and carry out regular site inspections, safeguarding the integrity of the original design through to final handover."
     }
+  },
+  "About": {
+    "eyebrow": "About",
+    "title": "About Basilea Impressions",
+    "who": {
+      "eyebrow": "Who we are",
+      "title": "Who we are",
+      "p1": "Basilea Impressions is an architectural and interior design company founded by Samuel Getachew and co-founded by Jalel Tesfaye, two architects who studied and graduated together and have shared a journey of professional development, Christian fellowship, leadership, and service together.",
+      "p2": "Our company brings together architecture, interior design, and practical craftsmanship through our workshop to create meaningful, functional, and beautiful spaces. We offer a complete design-and-build service, giving our clients a single accountable partner from the first concept through to final handover.",
+      "samuel": {
+        "name": "Samuel Getachew",
+        "role": "Architect • Founder"
+      },
+      "jalel": {
+        "name": "Jalel Tesfaye",
+        "role": "Architect • Co-founder"
+      }
+    },
+    "meaning": {
+      "eyebrow": "Our name",
+      "title": "What “Basileia” means",
+      "words": "Kingdom • Reign • The rule of a king",
+      "p1": "“Basileia” is a Greek word associated with kingdom, reign, and the rule of a king.",
+      "p2": "For us, the name represents our desire to reflect the values of God’s Kingdom through the way we work: with excellence, integrity, creativity, purpose, and stewardship. The second half of our name expresses our promise to every client — that each space we deliver will leave a lasting and positive impression on the people who live, work, and gather in it."
+    },
+    "foundation": {
+      "eyebrow": "Our foundation",
+      "title": "Our foundation",
+      "verse": "“For from him and through him and for him are all things. To him be the glory forever! Amen.”",
+      "ref": "Romans 11:36",
+      "text": "We believe our abilities, creativity, opportunities, and resources ultimately come from God. We seek to work through Him and for Him, while serving our clients with professionalism and excellence."
+    },
+    "vision": {
+      "title": "Our vision",
+      "text": "To be a design-and-build firm recognized for spaces that are distinctive, functional, and built to the highest standard of craftsmanship — and for work that honors God and serves people well."
+    },
+    "mission": {
+      "title": "Our mission",
+      "text": "To deliver end-to-end architectural, interior design, and construction services that translate each client’s vision into a fully realized space, with integrity in every dealing and excellence in every detail."
+    },
+    "values": {
+      "eyebrow": "Our values",
+      "title": "Our values",
+      "v1": {
+        "title": "Excellence",
+        "text": "Rigorous standards in design, documentation, and craftsmanship."
+      },
+      "v2": {
+        "title": "Integrity",
+        "text": "Honest communication, transparent costs, and commitments kept."
+      },
+      "v3": {
+        "title": "Creativity",
+        "text": "Original, context-sensitive solutions rather than a fixed formula."
+      },
+      "v4": {
+        "title": "Purpose",
+        "text": "Spaces designed to serve the people who use them."
+      },
+      "v5": {
+        "title": "Stewardship",
+        "text": "Responsible use of our clients’ resources, materials, and trust."
+      }
+    },
+    "philosophy": {
+      "eyebrow": "How we think",
+      "title": "Design philosophy",
+      "p1": "We do not design to a signature look. Every project begins with the client’s brief, the site, and the budget, and the aesthetic follows from there — whether that calls for warm minimalism, bold contemporary statements, classic elegance, or a hybrid of styles. What remains constant across every project is our attention to spatial logic, material quality, and buildable detail.",
+      "p2": "In essence, architectural design is a problem-solving discipline. The elements — space, form, and structure — are the “what”; the principles — balance, rhythm, and unity — are the “how.” Our process is the journey of bringing them together in response to the specific demands of each site, program, and client."
+    },
+    "brand": {
+      "eyebrow": "Brand story",
+      "title": "Every space tells a story.",
+      "p1": "Basilea Impressions exists to help clients express their identity, purpose, and vision through the spaces they inhabit.",
+      "p2": "The word “Impressions” represents the character, experience, emotion, and lasting impact created through our work.",
+      "symbolTitle": "The symbol",
+      "symbolIntro": "The symbol combines three ideas into one mark: a crown, a fingerprint, and the letter B. Each carries part of our story.",
+      "crown": {
+        "label": "Basilea",
+        "title": "The Crown",
+        "text": "Recalls the meaning of our name — kingdom, reign, and the rule of a king — expressed as an abstract, architectural form rather than a literal crown."
+      },
+      "fingerprint": {
+        "label": "Impressions",
+        "title": "The Fingerprint",
+        "text": "A unique, personal mark that stands for the lasting impression we aim to leave on every space and every client."
+      },
+      "letter": {
+        "label": "The monogram",
+        "title": "The Letter B",
+        "text": "Anchors the symbol as the monogram of the brand, giving the mark a clear identity of its own."
+      },
+      "faith": {
+        "title": "Faith & identity",
+        "text": "Our Christian foundation shapes the philosophy of the brand rather than its imagery. The identity therefore avoids literal religious symbols, cartoon crowns, and generic building icons, and presents Basilea Impressions as a modern, professional architectural practice."
+      }
+    }
+  },
+  "Why": {
+    "eyebrow": "Why Basilea",
+    "title": "Why Basilea Impressions"
   }
 }

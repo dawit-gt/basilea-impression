@@ -10,9 +10,12 @@ import {
 } from "next/font/google";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
+import { organizationSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/site-url";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CallButton from "@/components/CallButton";
+import JsonLd from "@/components/JsonLd";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -40,6 +43,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#131416",
 };
 
 export function generateStaticParams() {
@@ -55,9 +59,18 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "Meta" });
 
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: "%s | Basilea Impressions" },
     description: t("description"),
-    alternates: { languages: { en: "/en", am: "/am" } },
+    applicationName: "Basilea Impressions",
+    openGraph: {
+      type: "website",
+      siteName: "Basilea Impressions",
+      title: t("title"),
+      description: t("description"),
+      locale: locale === "am" ? "am_ET" : "en_US",
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -73,6 +86,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const t = await getTranslations("Common");
+  const meta = await getTranslations("Meta");
 
   return (
     <html
@@ -92,6 +106,7 @@ export default async function LocaleLayout({
           <Footer />
           <CallButton />
         </NextIntlClientProvider>
+        <JsonLd data={organizationSchema(meta("description"))} />
       </body>
     </html>
   );

@@ -16,11 +16,18 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const p = await getProjectBySlug(slug, locale);
+
   if (!p) return {};
+
   return {
     title: p.title,
     description: p.summary || undefined,
-    openGraph: p.cover ? { images: [p.cover] } : undefined,
+    openGraph: {
+      type: "article",
+      title: p.title,
+      description: p.summary || undefined,
+      images: p.cover ? [p.cover] : undefined,
+    },
   };
 }
 
@@ -48,12 +55,15 @@ export default async function ProjectPage({ params }: Props) {
         >
           ← {t("back")}
         </Link>
+
         <p className="mb-4 mt-8 text-xs font-medium uppercase tracking-[0.26em] text-gold">
           {t(`categories.${project.category}`)}
         </p>
+
         <h1 className="max-w-[20ch] text-[clamp(2.4rem,7vw,4.5rem)] leading-[1]">
           {project.title}
         </h1>
+
         {project.summary && (
           <p className="mt-6 max-w-[62ch] text-soft">{project.summary}</p>
         )}
@@ -87,6 +97,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </dl>
         )}
+
         {project.description && (
           <div className="max-w-[70ch] whitespace-pre-line text-soft">
             {project.description}

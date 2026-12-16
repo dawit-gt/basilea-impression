@@ -379,5 +379,15 @@
       "in_progress": "In progress",
       "before_after": "Before & after"
     }
+  },
+    "NotFound": {
+    "title": "This page could not be found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "home": "Back to the home page"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "body": "We could not load this page. Please try again.",
+    "retry": "Try again"
   }
 }

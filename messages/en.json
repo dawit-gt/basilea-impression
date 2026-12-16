@@ -28,8 +28,68 @@
     "rights": "© 2026 Basilea Impressions. Registered as Basilea Impression Trading PLC."
   },
   "Home": {
-    "eyebrow": "Architectural & Interior Design • Design-Build",
-    "title": "Let’s put our impressions on your space.",
-    "body": "One architect-led team, from the first concept to final handover. We design it, and we build it."
+    "hero": {
+      "eyebrow": "Architectural & Interior Design • Design-Build",
+      "title": "Let’s put our impressions on your space.",
+      "body": "One architect-led team, from the first concept to final handover. We design it, and we build it.",
+      "secondary": "Our services"
+    },
+    "who": {
+      "eyebrow": "Who we are",
+      "title": "Two architects. One accountable team.",
+      "body": "Basilea Impressions is an architectural and interior design company founded by Samuel Getachew and co-founded by Jalel Tesfaye, two architects who studied and graduated together. We bring together architecture, interior design, and practical craftsmanship through our workshop to create meaningful, functional, and beautiful spaces.",
+      "link": "About us"
+    },
+    "services": {
+      "eyebrow": "What we do",
+      "title": "Our services",
+      "link": "All services",
+      "architecture": {
+        "title": "Architectural Design",
+        "text": "Concept design, schematic and detailed architectural drawings, permit documentation, and structural coordination for new builds and renovations."
+      },
+      "interiors": {
+        "title": "Interior Design",
+        "text": "Space planning, material and finish selection, custom furniture and joinery design, lighting design, and full interior styling for residential and commercial spaces."
+      },
+      "workshop": {
+        "title": "Workshop & Craftsmanship",
+        "text": "Through our workshop, we bring designs to life with practical craftsmanship, ensuring that what is drawn is built with care and precision."
+      },
+      "designBuild": {
+        "title": "Design-Build (Turnkey) Execution",
+        "text": "Full construction and fit-out management under a single contract — from site preparation and structural work through mechanical, electrical, and plumbing (MEP) systems, finishing, and furnishing."
+      },
+      "consultation": {
+        "title": "Consultation",
+        "text": "Feasibility studies, budget planning, renovation advisory, and design review for clients who need expert input at a specific stage of their project."
+      }
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "title": "Five clear phases",
+      "intro": "Every project follows five clear phases, so that clients always know where they stand and what comes next.",
+      "cta": "See the full process",
+      "p1": "Pre-Design & Context Analysis",
+      "p2": "Schematic (Concept) Design",
+      "p3": "Design Development",
+      "p4": "Construction Documents",
+      "p5": "Construction & Handover"
+    },
+    "why": {
+      "eyebrow": "Why Basilea",
+      "title": "Why Basilea Impressions",
+      "link": "Learn more",
+      "p1": "Architect-led: founded and led by two architects.",
+      "p2": "Single point of accountability from design through construction.",
+      "p3": "Practical craftsmanship supported by our own workshop.",
+      "p4": "A flexible design approach tailored to each client, not a fixed style.",
+      "p5": "A transparent process with clear milestones at every stage.",
+      "p6": "Work guided by integrity, excellence, and stewardship."
+    },
+    "cta": {
+      "title": "Let’s put our impressions on your space!",
+      "body": "We welcome the opportunity to discuss your project."
+    }
   }
 }

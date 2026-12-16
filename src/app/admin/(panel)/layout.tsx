@@ -25,25 +25,15 @@ export default async function PanelLayout({
             </span>
           </Link>
 
-          <nav
-            aria-label="Admin"
-            className="flex flex-wrap items-center gap-x-6"
-          >
-            <Link href="/admin" className={navLink}>
-              Overview
-            </Link>
-            <Link href="/admin/projects" className={navLink}>
-              Projects
-            </Link>
-            <Link href="/admin/showcase" className={navLink}>
-              Showcase
-            </Link>
-            <Link href="/admin/inquiries" className={navLink}>
-              Inquiries
-            </Link>
-            <Link href="/admin/quotations" className={navLink}>
-              Quotations
-            </Link>
+          <nav aria-label="Admin" className="flex flex-wrap items-center gap-x-5">
+            <Link href="/admin" className={navLink}>Overview</Link>
+            <Link href="/admin/projects" className={navLink}>Projects</Link>
+            <Link href="/admin/showcase" className={navLink}>Showcase</Link>
+            <Link href="/admin/inquiries" className={navLink}>Inquiries</Link>
+            <Link href="/admin/quotations" className={navLink}>Quotations</Link>
+            <Link href="/admin/admins" className={navLink}>Admins</Link>
+            <Link href="/admin/activity" className={navLink}>Activity</Link>
+            <Link href="/admin/account" className={navLink}>Account</Link>
             <form action={signOut}>
               <button type="submit" className={navLink}>
                 Sign out

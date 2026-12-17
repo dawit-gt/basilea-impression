@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { NAV } from "@/lib/site";
@@ -31,14 +33,24 @@ export default function Header() {
             href="/"
             aria-label="Basilea Impressions"
             onClick={() => setOpen(false)}
-            className="block"
+            className="flex items-center gap-3"
           >
-            <b className="block font-serif text-2xl font-semibold leading-none tracking-[0.06em] text-gold">
-              BASILEA
-            </b>
-            <i className="mt-1 block text-[9px] not-italic tracking-[0.5em] text-silver">
-              IMPRESSIONS
-            </i>
+            <Image
+              src="/brand/logo-symbol.png"
+              alt=""
+              width={310}
+              height={240}
+              priority
+              className="h-9 w-auto"
+            />
+            <span className="block">
+              <b className="block font-serif text-2xl font-semibold leading-none tracking-[0.06em] text-gold">
+                BASILEA
+              </b>
+              <i className="mt-1 block text-[9px] not-italic tracking-[0.5em] text-silver">
+                IMPRESSIONS
+              </i>
+            </span>
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">

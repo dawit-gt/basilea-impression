@@ -1,3 +1,4 @@
+
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -147,5 +148,50 @@ export async function removeAdmin(
     entity_id: id,
   });
   revalidatePath("/admin", "layout");
+  return { ok: true };
+}
+
+export async function resetAdminMfa(
+  _prev: AdminState,
+  fd: FormData,
+): Promise<AdminState> {
+  const { supabase, user } = await requireAdmin();
+
+  const id = str(fd, "id");
+  const mine = str(fd, "myPassword");
+
+  if (!UUID_RE.test(id)) return { error: "Invalid account." };
+  if (id === user.id) {
+    return { error: "Ask another administrator to reset yours." };
+  }
+  if (!user.email || !(await verifyPassword(user.email, mine))) {
+    return { error: "Your own password is incorrect." };
+  }
+
+  const admin = createAdminClient();
+  const { data: target } = await admin
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", id)
+    .maybeSingle();
+  if (!target) return { error: "Administrator not found." };
+
+  const { data, error } = await admin.auth.admin.mfa.listFactors({ userId: id });
+  if (error) return { error: "Could not reset two-factor sign-in." };
+
+  for (const f of data?.factors ?? []) {
+    const { error: delError } = await admin.auth.admin.mfa.deleteFactor({
+      id: f.id,
+      userId: id,
+    });
+    if (delError) return { error: "Could not reset two-factor sign-in." };
+  }
+
+  await supabase.from("audit_events").insert({
+    actor_id: user.id,
+    action: "reset_admin_mfa",
+    entity: "admin_users",
+    entity_id: id,
+  });
   return { ok: true };
 }

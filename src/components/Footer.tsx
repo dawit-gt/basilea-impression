@@ -1,10 +1,10 @@
+
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
 
 const link = "block text-sm text-silver transition-colors hover:text-gold";
-const heading =
-  "mb-3.5 block text-xs font-medium uppercase tracking-[0.24em] text-gold";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
@@ -15,13 +15,25 @@ export default async function Footer() {
     <footer className="border-t border-hair bg-ink">
       <div className="mx-auto grid max-w-[1280px] gap-9 px-5 pb-24 pt-14 lg:grid-cols-[2fr_1fr_1.4fr] lg:px-12 lg:pb-12 lg:pt-[72px]">
         <div>
-          <b className={heading}>Basilea Impressions</b>
-          <p className="max-w-[40ch] text-sm text-silver">{t("description")}</p>
-          <p className="font-serif text-xl italic text-soft">{c("tagline")}</p>
+          <Image
+            src="/brand/logo-full.png"
+            alt="Basilea Impressions"
+            width={800}
+            height={794}
+            className="mb-5 h-28 w-auto"
+          />
+          <p className="max-w-[40ch] text-sm text-silver">
+            {t("description")}
+          </p>
+          <p className="font-serif text-xl italic text-soft">
+            {c("tagline")}
+          </p>
         </div>
 
         <div>
-          <b className={heading}>{t("explore")}</b>
+          <b className="mb-3.5 block text-xs font-medium uppercase tracking-[0.24em] text-gold">
+            {t("explore")}
+          </b>
           {NAV.filter((n) => n.href !== "/").map((n) => (
             <Link key={n.href} href={n.href} className={link}>
               {nav(n.key)}
@@ -30,7 +42,9 @@ export default async function Footer() {
         </div>
 
         <div>
-          <b className={heading}>{t("contact")}</b>
+          <b className="mb-3.5 block text-xs font-medium uppercase tracking-[0.24em] text-gold">
+            {t("contact")}
+          </b>
           {SITE.phones.map((p) => (
             <a key={p.href} href={p.href} className={link}>
               {p.label}

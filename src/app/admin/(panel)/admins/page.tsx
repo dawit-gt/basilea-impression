@@ -1,9 +1,11 @@
+
 import { requireAdmin } from "@/lib/admin-auth";
 import { formatDate } from "@/lib/admin-config";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   AddAdminForm,
   RemoveAdminForm,
+  ResetMfaForm,
   ResetPasswordForm,
 } from "./AdminForms";
 
@@ -62,6 +64,12 @@ export default async function AdminsPage() {
                     <summary className={summary}>Reset password</summary>
                     <ResetPasswordForm id={a.id} />
                   </details>
+
+                  <details>
+                    <summary className={summary}>Reset two-factor</summary>
+                    <ResetMfaForm id={a.id} />
+                  </details>
+
                   <details>
                     <summary className={summary}>Remove</summary>
                     <RemoveAdminForm id={a.id} />

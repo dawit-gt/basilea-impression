@@ -1,4 +1,6 @@
+
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
@@ -143,6 +145,14 @@ export default async function AboutPage({
           <p>{t("brand.p1")}</p>
           <p>{t("brand.p2")}</p>
         </div>
+
+        <Image
+          src="/brand/logo-full.png"
+          alt="Basilea Impressions"
+          width={800}
+          height={794}
+          className="my-10 h-56 w-auto"
+        />
 
         <h3 className="mb-6 mt-14 text-[1.8rem]">{t("brand.symbolTitle")}</h3>
         <p className="mb-8 max-w-[70ch] text-soft">{t("brand.symbolIntro")}</p>

@@ -1,9 +1,11 @@
+
 "use client";
 
 import { useActionState } from "react";
 import {
   addAdmin,
   removeAdmin,
+  resetAdminMfa,
   resetAdminPassword,
   type AdminState,
 } from "./actions";
@@ -95,6 +97,25 @@ export function RemoveAdminForm({ id }: { id: string }) {
         className="min-h-11 border border-[#ff9b8a] px-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff9b8a] hover:bg-[#ff9b8a] hover:text-ink disabled:opacity-60"
       >
         {pending ? "Removing…" : "Remove administrator"}
+      </button>
+    </form>
+  );
+}
+
+export function ResetMfaForm({ id }: { id: string }) {
+  const [state, action, pending] = useActionState<AdminState, FormData>(resetAdminMfa, {});
+
+  return (
+    <form action={action} className="mt-3 space-y-3">
+      <input type="hidden" name="id" value={id} />
+      <p className="text-sm text-silver">
+        Use this when the person lost their phone. They will set up
+        two-factor sign-in again at their next sign-in.
+      </p>
+      <input name="myPassword" type="password" required autoComplete="current-password" placeholder="Your password" aria-label="Your password" className={box} />
+      <Msg state={state} ok="Two-factor sign-in was reset." />
+      <button type="submit" disabled={pending} className={gold}>
+        {pending ? "Saving…" : "Reset two-factor"}
       </button>
     </form>
   );

@@ -9,7 +9,7 @@ export default function CallButton() {
   const c = useTranslations("Common");
 
   return (
-    <div className="fixed bottom-3.5 right-3.5 z-[60] lg:hidden">
+    <div className="floating fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3.5 z-[60] lg:hidden">
       {open && (
         <div
           role="menu"

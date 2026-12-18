@@ -178,7 +178,7 @@ export default function ShowcaseGrid({
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
         }}
-        className="m-auto h-[92vh] w-[96vw] max-w-none border border-hair bg-ink p-0 backdrop:bg-black/85"
+        className="m-auto h-[92dvh] w-[96vw] max-w-none border border-hair bg-ink p-0 backdrop:bg-black/85"
       >
         {current && (
           <div className="flex h-full flex-col">

@@ -36,7 +36,7 @@ export default function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t("language")}
-      className="relative inline-flex border border-hair p-0.5"
+      className="relative inline-flex shrink-0 border border-hair p-0.5"
     >
       <span
         aria-hidden="true"
@@ -56,7 +56,7 @@ export default function LanguageSwitcher() {
             aria-pressed={active}
             title={o.name}
             onClick={() => choose(o.code)}
-            className={`relative z-10 min-h-10 min-w-[46px] px-3 text-xs font-semibold transition-colors duration-300 ${
+            className={`relative z-10 h-10 w-10 text-[11px] font-semibold transition-colors duration-300 sm:w-[46px] sm:text-xs ${
               active ? "text-ink" : "text-soft hover:text-gold"
             }`}
           >

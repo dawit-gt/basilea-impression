@@ -251,3 +251,24 @@ html[lang="am"] h3 {
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────────── Mobile polish ───────────── */
+
+/* The page can never scroll sideways (clip keeps sticky headers working) */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* On phones, side-slides become a gentle rise: nothing is pushed off-screen */
+@media (max-width: 767px) {
+  .motion-ok [data-reveal="left"]:not(.is-visible),
+  .motion-ok [data-reveal="right"]:not(.is-visible) {
+    transform: translateY(28px);
+  }
+}
+
+/* Floating buttons step aside while the mobile menu is open */
+body[data-menu="open"] .floating {
+  display: none;
+}

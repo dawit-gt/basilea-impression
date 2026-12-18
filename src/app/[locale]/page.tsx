@@ -114,7 +114,7 @@ export default async function Home({
 
       {/* Short points */}
       <div className="border-y border-hair">
-        <ul className="stagger-4 mx-auto flex max-w-[1280px] flex-wrap justify-between gap-x-8 gap-y-3 px-5 py-5 lg:px-12">
+        <ul className="stagger-4 mx-auto grid max-w-[1280px] grid-cols-2 gap-x-6 gap-y-3 px-5 py-5 sm:flex sm:flex-wrap sm:justify-between sm:gap-x-8 lg:px-12">
           {STRIP.map((k) => (
             <li
               key={k}

@@ -56,7 +56,7 @@ export default function HeroSlider({
     >
       <div
         aria-live={running ? "off" : "polite"}
-        className="relative aspect-[4/5] w-full overflow-hidden border border-gold/60 bg-graphite"
+        className="relative aspect-[4/3] w-full overflow-hidden border border-gold/60 bg-graphite sm:aspect-[4/5]"
       >
         {images.map((img, n) => (
           <div

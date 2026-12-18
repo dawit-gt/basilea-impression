@@ -37,7 +37,7 @@ export default function BackToTop() {
             : "smooth",
         })
       }
-      className={`fixed bottom-3.5 left-3.5 z-[60] flex h-12 w-12 items-center justify-center border border-gold bg-ink/90 text-xl text-gold backdrop-blur transition-all duration-300 hover:bg-gold hover:text-ink lg:bottom-6 lg:left-6 ${
+      className={`floating fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-3.5 z-[60] flex h-11 w-11 items-center justify-center border border-gold bg-ink/90 text-xl text-gold backdrop-blur transition-all duration-300 hover:bg-gold hover:text-ink lg:bottom-6 lg:left-6 lg:h-12 lg:w-12 ${
         show
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

@@ -3,7 +3,7 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { signOut } from "./actions";
 
 const navLink =
-  "py-2 text-xs font-medium uppercase tracking-[0.18em] text-soft transition-colors hover:text-gold";
+  "flex min-h-11 shrink-0 items-center whitespace-nowrap text-xs font-medium uppercase tracking-[0.18em] text-soft transition-colors hover:text-gold";
 
 export default async function PanelLayout({
   children,
@@ -25,7 +25,10 @@ export default async function PanelLayout({
             </span>
           </Link>
 
-          <nav aria-label="Admin" className="flex flex-wrap items-center gap-x-5">
+          <nav
+            aria-label="Admin"
+            className="-mx-5 flex w-[calc(100%+2.5rem)] items-center gap-x-5 overflow-x-auto px-5 md:mx-0 md:w-auto md:flex-wrap md:overflow-visible md:px-0"
+          >
             <Link href="/admin" className={navLink}>Overview</Link>
             <Link href="/admin/projects" className={navLink}>Projects</Link>
             <Link href="/admin/showcase" className={navLink}>Showcase</Link>

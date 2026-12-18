@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { NAV } from "@/lib/site";
+import { NAV, SITE } from "@/lib/site";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header() {
@@ -15,6 +15,9 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) document.body.dataset.menu = "open";
+    else delete document.body.dataset.menu;
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -22,8 +25,19 @@ export default function Header() {
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      delete document.body.dataset.menu;
     };
   }, [open]);
+
+  // Close the menu if the screen becomes wide (e.g. a tablet is rotated)
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -42,17 +56,22 @@ export default function Header() {
     };
   }, []);
 
+  const bar =
+    "absolute left-0 h-0.5 w-5 bg-current transition-all duration-300";
+
   return (
     <>
       <header
         className={`sticky top-0 z-50 border-b border-hair transition-all duration-300 ${
-          scrolled
-            ? "bg-ink/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
-            : "bg-ink"
+          open
+            ? "bg-ink"
+            : scrolled
+              ? "bg-ink/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
+              : "bg-ink"
         }`}
       >
         <div
-          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 transition-all duration-300 lg:px-12 ${
+          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 transition-all duration-300 max-[359px]:px-3 sm:px-5 lg:px-12 ${
             scrolled ? "py-2 lg:py-2.5" : "py-3 lg:py-4"
           }`}
         >
@@ -60,7 +79,7 @@ export default function Header() {
             href="/"
             aria-label="Basilea Impressions"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3"
+            className="flex min-w-0 items-center gap-2.5 sm:gap-3"
           >
             <Image
               src="/brand/logo-symbol.png"
@@ -68,13 +87,13 @@ export default function Header() {
               width={310}
               height={240}
               priority
-              className="h-9 w-auto"
+              className="h-8 w-auto shrink-0 sm:h-9"
             />
             <span className="block">
-              <b className="block font-serif text-2xl font-semibold leading-none tracking-[0.06em] text-gold">
+              <b className="block font-serif text-xl font-semibold leading-none tracking-[0.06em] text-gold sm:text-2xl">
                 BASILEA
               </b>
-              <i className="mt-1 block text-[9px] not-italic tracking-[0.5em] text-silver">
+              <i className="mt-1 hidden text-[9px] not-italic tracking-[0.5em] text-silver min-[400px]:block">
                 IMPRESSIONS
               </i>
             </span>
@@ -98,16 +117,25 @@ export default function Header() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
             <button
               type="button"
               aria-expanded={open}
               aria-controls="mobile-menu"
+              aria-label={open ? c("close") : c("menu")}
               onClick={() => setOpen(!open)}
-              className="min-h-11 border border-gold px-[18px] text-xs font-semibold uppercase tracking-[0.2em] text-gold lg:hidden"
+              className="flex h-11 w-11 items-center justify-center border border-gold text-gold lg:hidden"
             >
-              {open ? c("close") : c("menu")}
+              <span aria-hidden="true" className="relative block h-3.5 w-5">
+                <span className={`${bar} ${open ? "top-[6px] rotate-45" : "top-0"}`} />
+                <span
+                  className={`${bar} top-[6px] ${open ? "opacity-0" : "opacity-100"}`}
+                />
+                <span
+                  className={`${bar} ${open ? "top-[6px] -rotate-45" : "top-3"}`}
+                />
+              </span>
             </button>
           </div>
         </div>
@@ -115,23 +143,41 @@ export default function Header() {
 
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 flex flex-col overflow-auto bg-ink px-6 pb-10 pt-24 transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-24 transition-transform duration-300 lg:hidden ${
           open ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
-        {NAV.map((n, i) => (
+        <nav aria-label="Mobile">
+          {NAV.map((n, i) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              onClick={() => setOpen(false)}
+              style={{ transitionDelay: open ? `${150 + i * 55}ms` : "0ms" }}
+              className={`block border-b border-hair py-3 font-serif text-[1.75rem] font-medium transition-all duration-500 sm:text-[2rem] ${
+                open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
+              }`}
+            >
+              {nav(n.key)}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mt-auto space-y-3 pt-8">
           <Link
-            key={n.href}
-            href={n.href}
+            href="/contact"
             onClick={() => setOpen(false)}
-            style={{ transitionDelay: open ? `${150 + i * 55}ms` : "0ms" }}
-            className={`border-b border-hair py-3 font-serif text-[2rem] font-medium transition-all duration-500 ${
-              open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
-            }`}
+            className="btn-shine flex min-h-12 items-center justify-center bg-gold text-xs font-semibold uppercase tracking-[0.2em] text-ink"
           >
-            {nav(n.key)}
+            {c("startProject")}
           </Link>
-        ))}
+          <a
+            href={SITE.phones[0].href}
+            className="flex min-h-12 items-center justify-center border border-gold text-xs font-semibold uppercase tracking-[0.2em] text-gold"
+          >
+            {c("call")} {SITE.phones[0].label}
+          </a>
+        </div>
       </div>
     </>
   );

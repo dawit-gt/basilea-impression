@@ -16,7 +16,7 @@ export default function ContactForms({
   );
 
   const btn = (active: boolean) =>
-    `min-h-12 flex-1 px-4 text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${
+    `min-h-12 flex-1 px-3 py-2 text-xs font-semibold uppercase leading-tight tracking-[0.18em] transition-colors ${
       active
         ? "bg-gold text-ink"
         : "border border-hair text-soft hover:border-gold hover:text-gold"

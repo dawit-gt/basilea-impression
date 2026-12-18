@@ -339,6 +339,8 @@
     "empty": "ፕሮጀክቶቻችን በቅርቡ እዚህ ይቀርባሉ።",
     "view": "ፕሮጀክቱን ይመልከቱ",
     "back": "ሁሉም ፕሮጀክቶች",
+    "showing": "{count} ፕሮጀክቶች ይታያሉ",
+    "emptyCategory": "በዚህ ምድብ ውስጥ ገና ፕሮጀክት የለም። እባክዎ በቅርቡ ይመልከቱ።",
     "categories": {
       "residential": "መኖሪያ",
       "commercial": "ንግድ",

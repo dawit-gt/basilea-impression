@@ -339,6 +339,8 @@
     "empty": "Our projects will be published here soon.",
     "view": "View project",
     "back": "All projects",
+    "showing": "{count, plural, one {Showing # project} other {Showing # projects}}",
+    "emptyCategory": "No projects in this category yet. Please check back soon.",
     "categories": {
       "residential": "Residential",
       "commercial": "Commercial",

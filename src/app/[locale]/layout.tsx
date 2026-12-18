@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -32,11 +33,13 @@ const montserrat = Montserrat({
 const notoSerifEthiopic = Noto_Serif_Ethiopic({
   subsets: ["ethiopic"],
   variable: "--font-noto-serif-ethiopic",
+  preload: false,
 });
 
 const notoSansEthiopic = Noto_Sans_Ethiopic({
   subsets: ["ethiopic"],
   variable: "--font-noto-sans-ethiopic",
+  preload: false,
 });
 
 export const viewport: Viewport = {

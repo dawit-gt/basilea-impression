@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -17,6 +16,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CallButton from "@/components/CallButton";
 import JsonLd from "@/components/JsonLd";
+import ScrollEffects from "@/components/motion/ScrollEffects";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import BackToTop from "@/components/motion/BackToTop";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -77,6 +79,9 @@ export async function generateMetadata({
   };
 }
 
+const MOTION_SCRIPT =
+  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('motion-ok')}catch(e){}";
+
 export default async function LocaleLayout({
   children,
   params,
@@ -94,9 +99,11 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${cormorant.variable} ${montserrat.variable} ${notoSerifEthiopic.variable} ${notoSansEthiopic.variable}`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
         <NextIntlClientProvider>
           <a
             href="#main"
@@ -108,6 +115,9 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <Footer />
           <CallButton />
+          <ScrollProgress />
+          <ScrollEffects />
+          <BackToTop />
         </NextIntlClientProvider>
         <JsonLd data={organizationSchema(meta("description"))} />
       </body>

@@ -22,7 +22,7 @@ export default function Section({
     >
       <div className="mx-auto max-w-[1280px] px-5 py-16 lg:px-12 lg:py-24">
         {(eyebrow || title || intro) && (
-          <header className="mb-10 max-w-[760px] lg:mb-14">
+          <header data-reveal className="mb-10 max-w-[760px] lg:mb-14">
             {eyebrow && (
               <p className="mb-5 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.26em] text-gold">
                 <span aria-hidden="true" className="h-px w-10 bg-gold" />

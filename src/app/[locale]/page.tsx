@@ -1,9 +1,12 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Section from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
 import HeroSlider from "@/components/home/HeroSlider";
+import Parallax from "@/components/motion/Parallax";
+import { Reveal, RevealWords } from "@/components/motion/Reveal";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { getFeaturedProjects } from "@/lib/public-projects";
 import { getSiteImages } from "@/lib/public-site-images";
@@ -22,11 +25,13 @@ const PHASES = ["p1", "p2", "p3", "p4", "p5"] as const;
 const WHY = ["p1", "p2", "p3", "p4", "p5", "p6"] as const;
 
 const btnGold =
-  "inline-flex min-h-12 items-center bg-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873]";
+  "btn-shine inline-flex min-h-12 items-center bg-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873]";
 const btnLine =
   "inline-flex min-h-12 items-center border border-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold hover:text-ink";
 const more =
   "mt-8 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]";
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export default async function Home({
   params,
@@ -67,14 +72,19 @@ export default async function Home({
           }`}
         >
           <div>
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.26em] text-gold">
+            <p
+              className="intro mb-5 text-xs font-medium uppercase tracking-[0.26em] text-gold"
+              style={d(0)}
+            >
               {t("hero.eyebrow")}
             </p>
             <h1 className="max-w-[16ch] text-[clamp(2.6rem,8vw,5rem)] leading-[0.98]">
-              {t("hero.title")}
+              <RevealWords text={t("hero.title")} start={120} step={90} />
             </h1>
-            <p className="mb-9 mt-7 max-w-[52ch] text-soft">{t("hero.body")}</p>
-            <div className="flex flex-wrap gap-4">
+            <p className="intro mb-9 mt-7 max-w-[52ch] text-soft" style={d(650)}>
+              {t("hero.body")}
+            </p>
+            <div className="intro flex flex-wrap gap-4" style={d(800)}>
               <Link href="/contact" className={btnGold}>
                 {c("startProject")}
               </Link>
@@ -85,29 +95,33 @@ export default async function Home({
           </div>
 
           {hasHero && (
-            <HeroSlider
-              images={images.hero}
-              labels={{
-                label: t("slider.label"),
-                prev: t("slider.prev"),
-                next: t("slider.next"),
-                pause: t("slider.pause"),
-                play: t("slider.play"),
-                goTo: t("slider.goTo"),
-              }}
-            />
+            <div className="intro-fade" style={d(300)}>
+              <HeroSlider
+                images={images.hero}
+                labels={{
+                  label: t("slider.label"),
+                  prev: t("slider.prev"),
+                  next: t("slider.next"),
+                  pause: t("slider.pause"),
+                  play: t("slider.play"),
+                  goTo: t("slider.goTo"),
+                }}
+              />
+            </div>
           )}
         </div>
       </section>
 
       {/* Short points */}
       <div className="border-y border-hair">
-        <ul className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-x-8 gap-y-3 px-5 py-5 lg:px-12">
+        <ul className="stagger-4 mx-auto flex max-w-[1280px] flex-wrap justify-between gap-x-8 gap-y-3 px-5 py-5 lg:px-12">
           {STRIP.map((k) => (
             <li
               key={k}
-              className="text-[11px] font-semibold uppercase tracking-[0.22em] text-paper"
+              data-reveal
+              className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper"
             >
+              <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold" />
               {t(`strip.${k}`)}
             </li>
           ))}
@@ -117,23 +131,29 @@ export default async function Home({
       {/* Who we are */}
       <section className="theme-light border-b border-hair bg-ink text-paper">
         <div
-          className={`mx-auto max-w-[1280px] items-center gap-10 px-5 py-16 lg:gap-16 lg:px-12 lg:py-24 ${
+          className={`mx-auto max-w-[1280px] items-center gap-12 px-5 py-16 lg:gap-20 lg:px-12 lg:py-24 ${
             images.who ? "grid lg:grid-cols-2" : ""
           }`}
         >
           {images.who && (
-            <div className="relative aspect-[4/5] w-full max-w-[560px] overflow-hidden border border-hair bg-graphite">
-              <Image
-                src={images.who.src}
-                alt={images.who.alt}
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-            </div>
+            <Reveal variant="left" className="w-full max-w-[560px] pb-3 pr-3">
+              <div className="frame-offset">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-graphite">
+                  <Parallax className="absolute inset-x-0 -inset-y-[7%]">
+                    <Image
+                      src={images.who.src}
+                      alt={images.who.alt}
+                      fill
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      className="object-cover"
+                    />
+                  </Parallax>
+                </div>
+              </div>
+            </Reveal>
           )}
 
-          <div>
+          <Reveal delayMs={150}>
             <p className="mb-5 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.26em] text-gold">
               <span aria-hidden="true" className="h-px w-10 bg-gold" />
               {t("who.eyebrow")}
@@ -143,25 +163,27 @@ export default async function Home({
             <Link href="/about" className={`${more} mt-6`}>
               {t("who.link")} →
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Services */}
       <Section eyebrow={t("services.eyebrow")} title={t("services.title")}>
-        <div className="grid gap-px border border-hair bg-hair md:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger-3 grid gap-px border border-hair bg-hair md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((k, i) => (
-            <article key={k} className="bg-ink p-7 lg:p-9">
-              <span className="font-serif text-2xl text-deep">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mb-3 mt-3 text-[1.7rem]">
-                {t(`services.${k}.title`)}
-              </h3>
-              <p className="text-sm text-soft">{t(`services.${k}.text`)}</p>
-            </article>
+            <div key={k} data-reveal className="bg-ink">
+              <article className="sweep h-full p-7 lg:p-9">
+                <span className="num font-serif text-2xl text-deep">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mb-3 mt-3 text-[1.7rem]">
+                  {t(`services.${k}.title`)}
+                </h3>
+                <p className="text-sm text-soft">{t(`services.${k}.text`)}</p>
+              </article>
+            </div>
           ))}
-          <div className="flex items-center bg-graphite p-7 lg:p-9">
+          <div data-reveal className="flex items-center bg-graphite p-7 lg:p-9">
             <p className="font-serif text-2xl italic text-gold">
               {c("tagline")}
             </p>
@@ -175,7 +197,7 @@ export default async function Home({
       {/* Selected projects */}
       {featured.length > 0 && (
         <Section alt eyebrow={f("eyebrow")} title={f("title")}>
-          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="stagger-3 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((proj) => (
               <ProjectCard
                 key={proj.id}
@@ -199,9 +221,9 @@ export default async function Home({
         title={t("process.title")}
         intro={t("process.intro")}
       >
-        <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+        <ol className="stagger-5 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
           {PHASES.map((k, i) => (
-            <li key={k} className="border-t border-gold pt-5">
+            <li key={k} data-reveal className="border-t border-gold pt-5">
               <span className="font-serif text-4xl text-gold">{i + 1}</span>
               <h3 className="mt-2 text-xl leading-tight">
                 {t(`process.${k}`)}
@@ -216,9 +238,13 @@ export default async function Home({
 
       {/* Why Basilea */}
       <Section alt eyebrow={t("why.eyebrow")} title={t("why.title")}>
-        <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+        <ul className="stagger-2 grid gap-x-12 gap-y-8 md:grid-cols-2">
           {WHY.map((k) => (
-            <li key={k} className="border-l-2 border-gold pl-5 text-soft">
+            <li
+              key={k}
+              data-reveal
+              className="border-l-2 border-gold pl-5 text-soft"
+            >
               {t(`why.${k}`)}
             </li>
           ))}

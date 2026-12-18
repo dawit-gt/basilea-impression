@@ -14,7 +14,7 @@ export default function ProjectCard({
   const meta = [project.location, project.year].filter(Boolean).join(" · ");
 
   return (
-    <article className="group">
+    <article data-reveal className="group">
       <Link
         href={`/projects/${project.slug}`}
         aria-label={`${viewLabel}: ${project.title}`}
@@ -27,7 +27,7 @@ export default function ProjectCard({
               alt=""
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.07]"
             />
           ) : (
             <div
@@ -37,7 +37,15 @@ export default function ProjectCard({
               B
             </div>
           )}
+
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 translate-y-full bg-ink/90 px-4 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold transition-transform duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0"
+          >
+            {viewLabel} →
+          </span>
         </div>
+
         <p className="mb-1 mt-4 text-xs font-medium uppercase tracking-[0.22em] text-gold">
           {project.categoryLabel}
         </p>

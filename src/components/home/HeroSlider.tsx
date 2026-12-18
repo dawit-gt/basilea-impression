@@ -63,7 +63,7 @@ export default function HeroSlider({
             key={img.src}
             aria-hidden={n !== index}
             className={`absolute inset-0 transition-opacity duration-700 ${
-              n === index ? "opacity-100" : "opacity-0"
+              n === index ? "kenburns opacity-100" : "opacity-0"
             }`}
           >
             <Image

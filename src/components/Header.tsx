@@ -1,8 +1,7 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { NAV } from "@/lib/site";
@@ -10,6 +9,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const nav = useTranslations("Nav");
   const c = useTranslations("Common");
 
@@ -25,10 +25,37 @@ export default function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 24);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-hair bg-ink">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 py-3 lg:px-12 lg:py-4">
+      <header
+        className={`sticky top-0 z-50 border-b border-hair transition-all duration-300 ${
+          scrolled
+            ? "bg-ink/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
+            : "bg-ink"
+        }`}
+      >
+        <div
+          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 transition-all duration-300 lg:px-12 ${
+            scrolled ? "py-2 lg:py-2.5" : "py-3 lg:py-4"
+          }`}
+        >
           <Link
             href="/"
             aria-label="Basilea Impressions"
@@ -65,7 +92,7 @@ export default function Header() {
             ))}
             <Link
               href="/contact"
-              className="hidden min-h-12 items-center bg-gold px-6 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873] xl:inline-flex"
+              className="btn-shine hidden min-h-12 items-center bg-gold px-6 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873] xl:inline-flex"
             >
               {c("startProject")}
             </Link>
@@ -92,12 +119,15 @@ export default function Header() {
           open ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
-        {NAV.map((n) => (
+        {NAV.map((n, i) => (
           <Link
             key={n.href}
             href={n.href}
             onClick={() => setOpen(false)}
-            className="border-b border-hair py-3 font-serif text-[2rem] font-medium"
+            style={{ transitionDelay: open ? `${150 + i * 55}ms` : "0ms" }}
+            className={`border-b border-hair py-3 font-serif text-[2rem] font-medium transition-all duration-500 ${
+              open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"
+            }`}
           >
             {nav(n.key)}
           </Link>

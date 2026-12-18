@@ -9,7 +9,10 @@ export default async function CtaBand() {
 
   return (
     <section className="border-t border-hair bg-ink">
-      <div className="mx-auto max-w-[1280px] px-5 py-16 text-center lg:px-12 lg:py-24">
+      <div
+        data-reveal="zoom"
+        className="mx-auto max-w-[1280px] px-5 py-16 text-center lg:px-12 lg:py-24"
+      >
         <Image
           src="/brand/logo-full.png"
           alt="Basilea Impressions"
@@ -24,7 +27,7 @@ export default async function CtaBand() {
         <div className="mt-9 flex flex-wrap justify-center gap-4">
           <Link
             href="/contact"
-            className="inline-flex min-h-12 items-center bg-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873]"
+            className="btn-shine inline-flex min-h-12 items-center bg-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-[#e2c873]"
           >
             {c("startProject")}
           </Link>

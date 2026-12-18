@@ -19,7 +19,8 @@
     "call": "Call",
     "startProject": "Start a project",
     "skip": "Skip to content",
-    "tagline": "Let’s put our impressions on your space!"
+    "tagline": "Let’s put our impressions on your space!",
+    "backToTop": "Back to top"
   },
   "Footer": {
     "explore": "Explore",

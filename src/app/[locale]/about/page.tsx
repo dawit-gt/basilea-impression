@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -9,6 +8,12 @@ import CtaBand from "@/components/CtaBand";
 
 const FOUNDERS = ["samuel", "jalel"] as const;
 const SYMBOLS = ["crown", "fingerprint", "letter"] as const;
+
+const SYMBOL_IMAGES: Record<(typeof SYMBOLS)[number], string> = {
+  crown: "/brand/symbol-crown.webp",
+  fingerprint: "/brand/symbol-fingerprint.webp",
+  letter: "/brand/symbol-letter.webp",
+};
 
 export async function generateMetadata({
   params,
@@ -156,17 +161,34 @@ export default async function AboutPage({
 
         <h3 className="mb-6 mt-14 text-[1.8rem]">{t("brand.symbolTitle")}</h3>
         <p className="mb-8 max-w-[70ch] text-soft">{t("brand.symbolIntro")}</p>
-        <div className="grid gap-4 md:grid-cols-3">
+
+        <div className="stagger-3 grid gap-5 md:grid-cols-3">
           {SYMBOLS.map((k) => (
-            <div key={k} className="border border-hair p-6">
-              <p className="mb-2 text-xs font-medium uppercase tracking-[0.26em] text-gold">
-                {t(`brand.${k}.label`)}
-              </p>
-              <h4 className="mb-3 font-serif text-2xl">
-                {t(`brand.${k}.title`)}
-              </h4>
-              <p className="text-sm text-soft">{t(`brand.${k}.text`)}</p>
-            </div>
+            <article
+              key={k}
+              data-reveal
+              className="theme-light group overflow-hidden bg-ink text-paper"
+            >
+              <div className="overflow-hidden border-b-[3px] border-[#d0b050] bg-[#131416]">
+                <Image
+                  src={SYMBOL_IMAGES[k]}
+                  alt=""
+                  width={420}
+                  height={252}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.06]"
+                />
+              </div>
+              <div className="p-6">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.26em] text-gold">
+                  {t(`brand.${k}.label`)}
+                </p>
+                <h4 className="mb-3 font-serif text-2xl">
+                  {t(`brand.${k}.title`)}
+                </h4>
+                <p className="text-sm text-soft">{t(`brand.${k}.text`)}</p>
+              </div>
+            </article>
           ))}
         </div>
 

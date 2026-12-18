@@ -24,6 +24,8 @@ const LABEL: Record<string, string> = {
   upload_site_image: "Uploaded a Home page photo",
   toggle_site_image: "Showed or hid a Home page photo",
   delete_site_image: "Deleted a Home page photo",
+  upload_service_image: "Uploaded or replaced a service photo",
+  delete_service_image: "Deleted a service photo",
   change_password: "Changed their password",
   sign_out_others: "Signed out other devices",
   add_admin: "Added an administrator",

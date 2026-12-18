@@ -20,7 +20,8 @@
     "startProject": "Start a project",
     "skip": "Skip to content",
     "tagline": "Let’s put our impressions on your space!",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "language": "Language"
   },
   "Footer": {
     "explore": "Explore",
@@ -109,9 +110,48 @@
   },
   "Services": {
     "eyebrow": "Services",
-    "title": "Our services",
-    "intro": "A complete design-and-build service, giving our clients a single accountable partner from the first concept through to final handover.",
-    "ask": "Ask about this service"
+    "title": "From first sketch to handover.",
+    "intro": "Five services. Use one, or all five under a single contract.",
+    "metaTitle": "Our services",
+    "jump": "Jump to a service",
+    "included": "What is included",
+    "ask": "Ask about this service",
+    "process": "See the process",
+    "items": {
+      "architecture": {
+        "title": "Architectural Design",
+        "intro": "Concept, schematic and detailed drawings, permit documentation and structural coordination for new builds and renovations.",
+        "detail": "We start from the site and your brief, then draw what can be built.",
+        "i1": "Concept and schematic design",
+        "i2": "Detailed architectural drawings",
+        "i3": "Permit documentation",
+        "i4": "Structural coordination"
+      },
+      "interiors": {
+        "title": "Interior Design",
+        "intro": "Space planning, materials and finishes, custom furniture and joinery, lighting and full styling for homes and businesses.",
+        "detail": "Interiors are planned with the architecture, so light, material and furniture work together.",
+        "i1": "Space planning",
+        "i2": "Materials and finishes",
+        "i3": "Custom furniture and joinery",
+        "i4": "Lighting and styling"
+      },
+      "workshop": {
+        "title": "Workshop & Craftsmanship",
+        "intro": "Our workshop brings designs to life, so that what is drawn is built with care and precision.",
+        "detail": "Joinery and furniture are made in-house, so details stay true to the drawings."
+      },
+      "designBuild": {
+        "title": "Design-Build (Turnkey)",
+        "intro": "Full construction and fit-out under a single contract: structure, MEP, finishing and furnishing.",
+        "detail": "The team that designed your project also delivers it, under one contract."
+      },
+      "consultation": {
+        "title": "Consultation",
+        "intro": "Feasibility studies, budget planning, renovation advice and design review at the stage you need it.",
+        "detail": "Bring us in for a feasibility check, a budget test or a second opinion."
+      }
+    }
   },
   "Process": {
     "eyebrow": "Our process",

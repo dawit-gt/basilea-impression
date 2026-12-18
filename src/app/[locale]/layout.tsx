@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Script from "next/script";
 import {
   Cormorant_Garamond,
   Montserrat,
@@ -103,8 +104,11 @@ export default async function LocaleLayout({
       className={`${cormorant.variable} ${montserrat.variable} ${notoSerifEthiopic.variable} ${notoSansEthiopic.variable}`}
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
-        <NextIntlClientProvider>
+          <Script
+            id="motion-script"
+            strategy="beforeInteractive"
+            dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }}
+          />        <NextIntlClientProvider>
           <a
             href="#main"
             className="absolute left-2 top-2 z-[100] -translate-y-20 bg-gold px-4 py-2 text-ink focus:translate-y-0"

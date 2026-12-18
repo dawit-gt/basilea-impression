@@ -29,6 +29,7 @@ export default async function PanelLayout({
             <Link href="/admin" className={navLink}>Overview</Link>
             <Link href="/admin/projects" className={navLink}>Projects</Link>
             <Link href="/admin/showcase" className={navLink}>Showcase</Link>
+            <Link href="/admin/home-images" className={navLink}>Home images</Link>
             <Link href="/admin/inquiries" className={navLink}>Inquiries</Link>
             <Link href="/admin/quotations" className={navLink}>Quotations</Link>
             <Link href="/admin/admins" className={navLink}>Admins</Link>

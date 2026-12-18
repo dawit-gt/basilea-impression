@@ -32,7 +32,21 @@
       "eyebrow": "Architectural & Interior Design • Design-Build",
       "title": "Let’s put our impressions on your space.",
       "body": "One architect-led team, from the first concept to final handover. We design it, and we build it.",
-      "secondary": "Our services"
+      "secondary": "View our work"
+    },
+    "strip": {
+      "p1": "Architect-led",
+      "p2": "One accountable partner",
+      "p3": "Our own workshop",
+      "p4": "Transparent milestones"
+    },
+    "slider": {
+      "label": "Featured photos",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow",
+      "goTo": "Show photo"
     },
     "who": {
       "eyebrow": "Who we are",
@@ -310,7 +324,7 @@
       "server": "Something went wrong on our side. Please try again or call us."
     }
   },
-    "Featured": {
+  "Featured": {
     "eyebrow": "Selected work",
     "title": "Selected projects",
     "link": "All projects"
@@ -352,7 +366,7 @@
       "next": "Next photo"
     }
   },
-    "Showcase": {
+  "Showcase": {
     "eyebrow": "Showcase",
     "title": "Showcase",
     "intro": "Photos and videos of our work.",
@@ -380,7 +394,7 @@
       "before_after": "Before & after"
     }
   },
-    "NotFound": {
+  "NotFound": {
     "title": "This page could not be found",
     "body": "The page you are looking for does not exist or has moved.",
     "home": "Back to the home page"

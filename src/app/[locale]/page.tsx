@@ -1,10 +1,12 @@
-
+import Image from "next/image";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Section from "@/components/Section";
 import CtaBand from "@/components/CtaBand";
+import HeroSlider from "@/components/home/HeroSlider";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { getFeaturedProjects } from "@/lib/public-projects";
+import { getSiteImages } from "@/lib/public-site-images";
 
 export const revalidate = 60;
 
@@ -15,6 +17,7 @@ const SERVICES = [
   "designBuild",
   "consultation",
 ] as const;
+const STRIP = ["p1", "p2", "p3", "p4"] as const;
 const PHASES = ["p1", "p2", "p3", "p4", "p5"] as const;
 const WHY = ["p1", "p2", "p3", "p4", "p5", "p6"] as const;
 
@@ -38,42 +41,111 @@ export default async function Home({
   const f = await getTranslations("Featured");
   const p = await getTranslations("Projects");
 
-  // The featured strip is optional: if the database is unreachable, skip it
+  // Photos and featured projects are optional: if the database is
+  // unreachable the page still shows its text.
   let featured: Awaited<ReturnType<typeof getFeaturedProjects>> = [];
+  let images: Awaited<ReturnType<typeof getSiteImages>> = {
+    hero: [],
+    who: null,
+  };
   try {
     featured = await getFeaturedProjects(locale, 3);
-  } catch {
-    featured = [];
-  }
+  } catch {}
+  try {
+    images = await getSiteImages(locale);
+  } catch {}
+
+  const hasHero = images.hero.length > 0;
 
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto max-w-[1280px] px-5 py-20 lg:px-12 lg:py-32">
-        <p className="mb-5 text-xs font-medium uppercase tracking-[0.26em] text-gold">
-          {t("hero.eyebrow")}
-        </p>
-        <h1 className="max-w-[16ch] text-[clamp(2.6rem,9vw,5.25rem)] leading-[0.98]">
-          {t("hero.title")}
-        </h1>
-        <p className="mb-9 mt-7 max-w-[62ch] text-soft">{t("hero.body")}</p>
-        <div className="flex flex-wrap gap-4">
-          <Link href="/contact" className={btnGold}>
-            {c("startProject")}
-          </Link>
-          <Link href="/services" className={btnLine}>
-            {t("hero.secondary")}
-          </Link>
+      <section>
+        <div
+          className={`mx-auto max-w-[1280px] items-center gap-10 px-5 py-14 lg:gap-16 lg:px-12 lg:py-20 ${
+            hasHero ? "grid lg:grid-cols-[1.05fr_1fr]" : "py-20 lg:py-32"
+          }`}
+        >
+          <div>
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.26em] text-gold">
+              {t("hero.eyebrow")}
+            </p>
+            <h1 className="max-w-[16ch] text-[clamp(2.6rem,8vw,5rem)] leading-[0.98]">
+              {t("hero.title")}
+            </h1>
+            <p className="mb-9 mt-7 max-w-[52ch] text-soft">{t("hero.body")}</p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/contact" className={btnGold}>
+                {c("startProject")}
+              </Link>
+              <Link href="/projects" className={btnLine}>
+                {t("hero.secondary")}
+              </Link>
+            </div>
+          </div>
+
+          {hasHero && (
+            <HeroSlider
+              images={images.hero}
+              labels={{
+                label: t("slider.label"),
+                prev: t("slider.prev"),
+                next: t("slider.next"),
+                pause: t("slider.pause"),
+                play: t("slider.play"),
+                goTo: t("slider.goTo"),
+              }}
+            />
+          )}
         </div>
       </section>
 
+      {/* Short points */}
+      <div className="border-y border-hair">
+        <ul className="mx-auto flex max-w-[1280px] flex-wrap justify-between gap-x-8 gap-y-3 px-5 py-5 lg:px-12">
+          {STRIP.map((k) => (
+            <li
+              key={k}
+              className="text-[11px] font-semibold uppercase tracking-[0.22em] text-paper"
+            >
+              {t(`strip.${k}`)}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       {/* Who we are */}
-      <Section alt eyebrow={t("who.eyebrow")} title={t("who.title")}>
-        <p className="max-w-[70ch] text-soft">{t("who.body")}</p>
-        <Link href="/about" className={`${more} mt-6`}>
-          {t("who.link")} →
-        </Link>
-      </Section>
+      <section className="theme-light border-b border-hair bg-ink text-paper">
+        <div
+          className={`mx-auto max-w-[1280px] items-center gap-10 px-5 py-16 lg:gap-16 lg:px-12 lg:py-24 ${
+            images.who ? "grid lg:grid-cols-2" : ""
+          }`}
+        >
+          {images.who && (
+            <div className="relative aspect-[4/5] w-full max-w-[560px] overflow-hidden border border-hair bg-graphite">
+              <Image
+                src={images.who.src}
+                alt={images.who.alt}
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          )}
+
+          <div>
+            <p className="mb-5 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.26em] text-gold">
+              <span aria-hidden="true" className="h-px w-10 bg-gold" />
+              {t("who.eyebrow")}
+            </p>
+            <h2 className="text-[clamp(2rem,4.5vw,3.2rem)]">{t("who.title")}</h2>
+            <p className="mt-5 max-w-[56ch] text-soft">{t("who.body")}</p>
+            <Link href="/about" className={`${more} mt-6`}>
+              {t("who.link")} →
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Services */}
       <Section eyebrow={t("services.eyebrow")} title={t("services.title")}>

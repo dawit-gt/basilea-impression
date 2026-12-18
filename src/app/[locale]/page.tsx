@@ -1,7 +1,8 @@
+
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { SITE } from "@/lib/site";
 import Section from "@/components/Section";
+import CtaBand from "@/components/CtaBand";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { getFeaturedProjects } from "@/lib/public-projects";
 
@@ -155,23 +156,7 @@ export default async function Home({
         </Link>
       </Section>
 
-      {/* Closing call to action */}
-      <section className="border-t border-hair bg-ink">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 text-center lg:px-12 lg:py-24">
-          <h2 className="mx-auto max-w-[20ch] text-[clamp(2rem,5vw,3.4rem)]">
-            {t("cta.title")}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[50ch] text-soft">{t("cta.body")}</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className={btnGold}>
-              {c("startProject")}
-            </Link>
-            <a href={SITE.phones[0].href} className={btnLine}>
-              {c("call")} {SITE.phones[0].label}
-            </a>
-          </div>
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }

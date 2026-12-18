@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SITE } from "@/lib/site";
@@ -7,8 +8,15 @@ export default async function CtaBand() {
   const c = await getTranslations("Common");
 
   return (
-    <section className="border-t border-hair bg-graphite">
+    <section className="border-t border-hair bg-ink">
       <div className="mx-auto max-w-[1280px] px-5 py-16 text-center lg:px-12 lg:py-24">
+        <Image
+          src="/brand/logo-full.png"
+          alt="Basilea Impressions"
+          width={800}
+          height={794}
+          className="mx-auto mb-8 h-32 w-auto lg:h-40"
+        />
         <h2 className="mx-auto max-w-[20ch] text-[clamp(2rem,5vw,3.4rem)]">
           {t("cta.title")}
         </h2>

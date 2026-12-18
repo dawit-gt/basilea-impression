@@ -15,17 +15,47 @@ html[lang="am"] * {
   text-transform: none !important;
 }
 
-@theme inline {
+/* Colours: not "inline", so a section can override them */
+@theme {
   --color-ink: #131416;
   --color-graphite: #1b1d20;
   --color-gold: #d0b050;
-  --color-deep: #7a5c18;
+  --color-deep: #a8832a;
   --color-paper: #f4f1ea;
   --color-silver: #a9a59b;
   --color-soft: #c9c5ba;
   --color-hair: rgba(208, 176, 80, 0.28);
+}
+
+@theme inline {
   --font-serif: var(--f-serif);
   --font-sans: var(--f-sans);
+}
+
+/* Cream sections: the same colour names flip to dark tones */
+.theme-light {
+  --color-ink: #f8f4ec;
+  --color-graphite: #efe8d9;
+  --color-gold: #7a5c18;
+  --color-deep: #8f6f20;
+  --color-paper: #17181a;
+  --color-silver: #5b5d62;
+  --color-soft: #35373b;
+  --color-hair: rgba(122, 92, 24, 0.32);
+  color: var(--color-paper);
+}
+
+/* Light-gold hover colours are unreadable on cream, so darken them there */
+.theme-light .hover\:text-\[\#e2c873\]:hover {
+  color: #4f3a0c;
+}
+.theme-light .hover\:bg-\[\#e2c873\]:hover {
+  background-color: #5a4210;
+}
+
+/* The gold band needs a dark focus ring */
+.on-gold :focus-visible {
+  outline-color: #131416;
 }
 
 html {

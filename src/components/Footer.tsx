@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
 
-const link = "block text-sm text-silver transition-colors hover:text-gold";
+const link =
+  "flex min-h-11 items-center text-sm text-silver transition-colors hover:text-gold";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
@@ -13,7 +14,7 @@ export default async function Footer() {
 
   return (
     <footer className="border-t border-hair bg-ink">
-      <div className="mx-auto grid max-w-[1280px] gap-9 px-5 pb-24 pt-14 lg:grid-cols-[2fr_1fr_1.4fr] lg:px-12 lg:pb-12 lg:pt-[72px]">
+      <div className="mx-auto grid max-w-[1280px] gap-9 px-5 pb-10 pt-14 lg:grid-cols-[2fr_1fr_1.4fr] lg:px-12 lg:pb-12 lg:pt-[72px]">
         <div>
           <Image
             src="/brand/logo-full.png"

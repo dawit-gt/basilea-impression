@@ -21,7 +21,11 @@
     "skip": "Skip to content",
     "tagline": "Let’s put our impressions on your space!",
     "backToTop": "Back to top",
-    "language": "Language"
+    "language": "Language",
+    "tabs": "Quick navigation",
+    "callTitle": "Call or message us",
+    "callMain": "Main",
+    "swipe": "Swipe to see more"
   },
   "Footer": {
     "explore": "Explore",

@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -108,14 +109,14 @@ export default async function ServicesPage({
                 <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
                   <Link
                     href={`/contact?service=${k}`}
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
+                    className="inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
                   >
                     {t("ask")} →
                   </Link>
                   {k === "designBuild" && (
                     <Link
                       href="/process"
-                      className="text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
+                      className="inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]"
                     >
                       {t("process")} →
                     </Link>

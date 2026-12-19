@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -37,7 +38,7 @@ export default function BackToTop() {
             : "smooth",
         })
       }
-      className={`floating fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-3.5 z-[60] flex h-11 w-11 items-center justify-center border border-gold bg-ink/90 text-xl text-gold backdrop-blur transition-all duration-300 hover:bg-gold hover:text-ink lg:bottom-6 lg:left-6 lg:h-12 lg:w-12 ${
+      className={`floating fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3.5 z-[60] flex h-11 w-11 items-center justify-center border border-gold bg-ink/90 text-xl text-gold backdrop-blur transition-all duration-300 hover:bg-gold hover:text-ink lg:bottom-6 lg:left-6 lg:right-auto lg:h-12 lg:w-12 ${
         show
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

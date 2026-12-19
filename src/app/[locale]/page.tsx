@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -29,7 +30,7 @@ const btnGold =
 const btnLine =
   "inline-flex min-h-12 items-center border border-gold px-[26px] text-xs font-semibold uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold hover:text-ink";
 const more =
-  "mt-8 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]";
+  "mt-8 inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[0.2em] text-gold hover:text-[#e2c873]";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -119,7 +120,7 @@ export default async function Home({
             <li
               key={k}
               data-reveal
-              className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-paper"
+              className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-paper"
             >
               <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold" />
               {t(`strip.${k}`)}
@@ -197,18 +198,26 @@ export default async function Home({
       {/* Selected projects */}
       {featured.length > 0 && (
         <Section alt eyebrow={f("eyebrow")} title={f("title")}>
-          <div className="stagger-3 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
             {featured.map((proj) => (
-              <ProjectCard
+              <div
                 key={proj.id}
-                project={{
-                  ...proj,
-                  categoryLabel: p(`categories.${proj.category}`),
-                }}
-                viewLabel={p("view")}
-              />
+                className="shrink-0 basis-[82%] snap-start md:basis-auto"
+              >
+                <ProjectCard
+                  project={{
+                    ...proj,
+                    categoryLabel: p(`categories.${proj.category}`),
+                  }}
+                  viewLabel={p("view")}
+                />
+              </div>
             ))}
           </div>
+          <p className="mt-2 text-xs text-silver md:hidden">
+            <span aria-hidden="true">← → </span>
+            {c("swipe")}
+          </p>
           <Link href="/projects" className={more}>
             {f("link")} →
           </Link>
@@ -221,9 +230,13 @@ export default async function Home({
         title={t("process.title")}
         intro={t("process.intro")}
       >
-        <ol className="stagger-5 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+        <ol className="stagger-5 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
           {PHASES.map((k, i) => (
-            <li key={k} data-reveal className="border-t border-gold pt-5">
+            <li
+              key={k}
+              data-reveal
+              className="shrink-0 basis-[68%] snap-start border-t border-gold pt-5 md:basis-auto"
+            >
               <span className="font-serif text-4xl text-gold">{i + 1}</span>
               <h3 className="mt-2 text-xl leading-tight">
                 {t(`process.${k}`)}
@@ -231,6 +244,10 @@ export default async function Home({
             </li>
           ))}
         </ol>
+        <p className="mt-1 text-xs text-silver md:hidden">
+          <span aria-hidden="true">← → </span>
+          {c("swipe")}
+        </p>
         <Link href="/process" className={`${more} mt-10`}>
           {t("process.cta")} →
         </Link>

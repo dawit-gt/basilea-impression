@@ -55,6 +55,8 @@ html[lang="am"] * {
 html {
   scroll-padding-top: 76px;
   color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -62,7 +64,13 @@ body {
   color: var(--color-paper);
   font-family: var(--f-sans);
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  body {
+    line-height: 1.7;
+  }
 }
 
 h1,
@@ -71,6 +79,12 @@ h3 {
   font-family: var(--f-serif);
   font-weight: 500;
   line-height: 1.05;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 html[lang="am"] h1,
@@ -82,6 +96,28 @@ html[lang="am"] h3 {
 :focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
+}
+
+/* ───────────── Touch ───────────── */
+
+a,
+button,
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Every press gives an instant response */
+button:not(:disabled):active,
+a[class*="min-h-11"]:active,
+a[class*="min-h-12"]:active {
+  scale: 0.97;
+  transition: scale 90ms ease-out;
+}
+
+dialog {
+  overscroll-behavior: contain;
 }
 
 /* ───────────── Motion ───────────── */
@@ -120,6 +156,18 @@ html[lang="am"] h3 {
   animation-delay: var(--d, 0ms);
 }
 
+/* Phones: shorter, quicker intro so the main content appears sooner */
+@media (max-width: 767px) {
+  .intro {
+    animation-duration: 0.6s;
+    animation-delay: calc(var(--d, 0ms) * 0.45);
+  }
+  .intro-fade {
+    animation-duration: 0.5s;
+    animation-delay: 0ms;
+  }
+}
+
 /* Slow zoom on the active slideshow photo */
 @keyframes kenburns {
   from {
@@ -131,6 +179,16 @@ html[lang="am"] h3 {
 }
 .kenburns {
   animation: kenburns 8s ease-out forwards;
+}
+
+/* Bottom sheet slides up */
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
 }
 
 /* Scroll reveal: only active once a small script adds .motion-ok */
@@ -167,7 +225,7 @@ html[lang="am"] h3 {
 .stagger-5 > [data-reveal]:nth-child(5n + 4) { --d: 270ms; }
 .stagger-5 > [data-reveal]:nth-child(5n) { --d: 360ms; }
 
-/* Gold line that sweeps across a card on hover */
+/* Gold line that sweeps across a card (pointer devices only) */
 .sweep {
   position: relative;
   transition: background-color 0.4s ease;
@@ -184,27 +242,29 @@ html[lang="am"] h3 {
   transform-origin: left;
   transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.sweep:hover,
-.sweep:focus-within {
-  background-color: var(--color-graphite);
-}
-.sweep:hover::after,
-.sweep:focus-within::after {
-  transform: scaleX(1);
-}
 .sweep .num {
   display: inline-block;
   transition:
     transform 0.4s ease,
     color 0.4s ease;
 }
-.sweep:hover .num,
-.sweep:focus-within .num {
-  transform: translateX(8px);
-  color: var(--color-gold);
+@media (hover: hover) {
+  .sweep:hover,
+  .sweep:focus-within {
+    background-color: var(--color-graphite);
+  }
+  .sweep:hover::after,
+  .sweep:focus-within::after {
+    transform: scaleX(1);
+  }
+  .sweep:hover .num,
+  .sweep:focus-within .num {
+    transform: translateX(8px);
+    color: var(--color-gold);
+  }
 }
 
-/* Shine across a gold button on hover */
+/* Shine across a gold button on hover (pointer devices only) */
 .btn-shine {
   position: relative;
   overflow: hidden;
@@ -221,9 +281,11 @@ html[lang="am"] h3 {
   transition: left 0.75s ease;
   pointer-events: none;
 }
-.btn-shine:hover::after,
-.btn-shine:focus-visible::after {
-  left: 125%;
+@media (hover: hover) {
+  .btn-shine:hover::after,
+  .btn-shine:focus-visible::after {
+    left: 125%;
+  }
 }
 
 /* Offset gold frame behind a photo */
@@ -238,17 +300,9 @@ html[lang="am"] h3 {
   transform: translate(12px, 12px);
   transition: transform 0.5s ease;
 }
-.frame-offset:hover::before {
-  transform: translate(18px, 18px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-    scroll-behavior: auto !important;
+@media (hover: hover) {
+  .frame-offset:hover::before {
+    transform: translate(18px, 18px);
   }
 }
 
@@ -268,7 +322,19 @@ body {
   }
 }
 
-/* Floating buttons step aside while the mobile menu is open */
-body[data-menu="open"] .floating {
+/* Floating buttons and the tab bar step aside for the menu and the keyboard */
+body[data-menu="open"] .floating,
+body[data-typing] .floating,
+body[data-typing] .bottom-bar {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

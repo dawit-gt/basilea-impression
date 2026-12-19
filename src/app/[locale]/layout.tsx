@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -15,7 +16,7 @@ import { organizationSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site-url";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CallButton from "@/components/CallButton";
+import MobileNav from "@/components/MobileNav";
 import JsonLd from "@/components/JsonLd";
 import ScrollEffects from "@/components/motion/ScrollEffects";
 import ScrollProgress from "@/components/motion/ScrollProgress";
@@ -103,12 +104,13 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${cormorant.variable} ${montserrat.variable} ${notoSerifEthiopic.variable} ${notoSansEthiopic.variable}`}
     >
-      <body>
-          <Script
-            id="motion-script"
-            strategy="beforeInteractive"
-            dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }}
-          />        <NextIntlClientProvider>
+      <body className="pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <Script
+          id="motion-script"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }}
+        />
+        <NextIntlClientProvider>
           <a
             href="#main"
             className="absolute left-2 top-2 z-[100] -translate-y-20 bg-gold px-4 py-2 text-ink focus:translate-y-0"
@@ -118,7 +120,7 @@ export default async function LocaleLayout({
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <CallButton />
+          <MobileNav />
           <ScrollProgress />
           <ScrollEffects />
           <BackToTop />

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { SiteImage } from "@/lib/public-site-images";
+import { useSwipe } from "@/lib/use-swipe";
 
 type Labels = {
   label: string;
@@ -41,6 +42,10 @@ export default function HeroSlider({
   }, [running, count]);
 
   const go = (n: number) => setIndex((n + count) % count);
+  const swipe = useSwipe(
+    () => go(index + 1),
+    () => go(index - 1),
+  );
 
   return (
     <div
@@ -55,8 +60,9 @@ export default function HeroSlider({
       }}
     >
       <div
+        {...swipe}
         aria-live={running ? "off" : "polite"}
-        className="relative aspect-[4/3] w-full overflow-hidden border border-gold/60 bg-graphite sm:aspect-[4/5]"
+        className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden border border-gold/60 bg-graphite sm:aspect-[4/5]"
       >
         {images.map((img, n) => (
           <div
@@ -71,6 +77,7 @@ export default function HeroSlider({
               alt={n === index ? img.alt : ""}
               fill
               priority={n === 0}
+              draggable={false}
               sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
             />
@@ -79,12 +86,12 @@ export default function HeroSlider({
       </div>
 
       {count > 1 && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-2">
-            <button type="button" onClick={() => go(index - 1)} aria-label={labels.prev} className={ctl}>
+            <button type="button" onClick={() => go(index - 1)} aria-label={labels.prev} className={`${ctl} hidden sm:flex`}>
               ‹
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label={labels.next} className={ctl}>
+            <button type="button" onClick={() => go(index + 1)} aria-label={labels.next} className={`${ctl} hidden sm:flex`}>
               ›
             </button>
             <button
@@ -105,11 +112,11 @@ export default function HeroSlider({
                 onClick={() => setIndex(n)}
                 aria-label={`${labels.goTo} ${n + 1}`}
                 aria-current={n === index ? "true" : undefined}
-                className="flex h-7 w-7 items-center justify-center"
+                className="flex h-10 w-9 items-center justify-center"
               >
                 <span
-                  className={`block h-2.5 w-2.5 rounded-full ${
-                    n === index ? "bg-gold" : "border border-gold"
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                    n === index ? "w-6 bg-gold" : "w-2.5 border border-gold"
                   }`}
                 />
               </button>

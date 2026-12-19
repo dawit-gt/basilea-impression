@@ -1,7 +1,9 @@
+
 "use client";
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { useSwipe } from "@/lib/use-swipe";
 import type { ShowcaseEntry } from "@/lib/public-showcase";
 
 export type ShowcaseItem = ShowcaseEntry & { categoryLabel: string };
@@ -56,6 +58,8 @@ export default function ShowcaseGrid({
       i === null ? i : (i + d + filtered.length) % filtered.length,
     );
 
+  const swipe = useSwipe(() => go(1), () => go(-1));
+
   const chip = (on: boolean) =>
     `min-h-11 px-5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
       on
@@ -74,11 +78,28 @@ export default function ShowcaseGrid({
       <div className="mb-10 space-y-4">
         {categories.length > 1 && (
           <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
-            <button type="button" aria-pressed={cat === "all"} onClick={() => { setCat("all"); setVisible(PAGE); }} className={chip(cat === "all")}>
+            <button
+              type="button"
+              aria-pressed={cat === "all"}
+              onClick={() => {
+                setCat("all");
+                setVisible(PAGE);
+              }}
+              className={chip(cat === "all")}
+            >
               {labels.all}
             </button>
             {categories.map(([value, label]) => (
-              <button key={value} type="button" aria-pressed={cat === value} onClick={() => { setCat(value); setVisible(PAGE); }} className={chip(cat === value)}>
+              <button
+                key={value}
+                type="button"
+                aria-pressed={cat === value}
+                onClick={() => {
+                  setCat(value);
+                  setVisible(PAGE);
+                }}
+                className={chip(cat === value)}
+              >
                 {label}
               </button>
             ))}
@@ -94,7 +115,16 @@ export default function ShowcaseGrid({
                 ["video", labels.videos],
               ] as const
             ).map(([value, label]) => (
-              <button key={value} type="button" aria-pressed={type === value} onClick={() => { setType(value); setVisible(PAGE); }} className={chip(type === value)}>
+              <button
+                key={value}
+                type="button"
+                aria-pressed={type === value}
+                onClick={() => {
+                  setType(value);
+                  setVisible(PAGE);
+                }}
+                className={chip(type === value)}
+              >
                 {label}
               </button>
             ))}
@@ -128,14 +158,20 @@ export default function ShowcaseGrid({
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   ) : (
-                    <div aria-hidden="true" className="flex h-full items-center justify-center font-serif text-5xl text-deep">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-full items-center justify-center font-serif text-5xl text-deep"
+                    >
                       B
                     </div>
                   )}
 
                   {it.kind === "video" && (
                     <>
-                      <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-gold bg-ink/80 text-xl text-gold">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-gold bg-ink/80 text-xl text-gold"
+                      >
                         ▶
                       </span>
                       <span className="absolute left-3 top-3 bg-ink/85 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-paper">
@@ -150,7 +186,9 @@ export default function ShowcaseGrid({
                 </p>
                 <h3 className="text-[1.6rem] leading-tight">{it.title}</h3>
                 {it.caption && (
-                  <p className="mt-2 line-clamp-2 text-sm text-soft">{it.caption}</p>
+                  <p className="mt-2 line-clamp-2 text-sm text-soft">
+                    {it.caption}
+                  </p>
                 )}
               </button>
             </li>
@@ -182,7 +220,12 @@ export default function ShowcaseGrid({
       >
         {current && (
           <div className="flex h-full flex-col">
-            <div className="relative min-h-0 flex-1 bg-black">
+            <div
+              {...(current.kind === "video" ? {} : swipe)}
+              className={`relative min-h-0 flex-1 bg-black ${
+                current.kind === "video" ? "" : "touch-pan-y"
+              }`}
+            >
               {current.kind === "video" && current.embed ? (
                 <iframe
                   src={current.embed}
@@ -205,15 +248,30 @@ export default function ShowcaseGrid({
                 <p className="p-6 text-soft">{labels.noThumb}</p>
               )}
 
-              <button type="button" onClick={() => dialogRef.current?.close()} aria-label={labels.close} className={`${navBtn} right-3 top-3`}>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                aria-label={labels.close}
+                className={`${navBtn} right-3 top-3`}
+              >
                 ✕
               </button>
               {filtered.length > 1 && (
                 <>
-                  <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className={`${navBtn} left-3 top-1/2 -translate-y-1/2`}>
+                  <button
+                    type="button"
+                    onClick={() => go(-1)}
+                    aria-label={labels.prev}
+                    className={`${navBtn} left-3 top-1/2 -translate-y-1/2`}
+                  >
                     ‹
                   </button>
-                  <button type="button" onClick={() => go(1)} aria-label={labels.next} className={`${navBtn} right-3 top-1/2 -translate-y-1/2`}>
+                  <button
+                    type="button"
+                    onClick={() => go(1)}
+                    aria-label={labels.next}
+                    className={`${navBtn} right-3 top-1/2 -translate-y-1/2`}
+                  >
                     ›
                   </button>
                 </>

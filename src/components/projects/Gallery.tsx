@@ -1,7 +1,9 @@
+
 "use client";
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { useSwipe } from "@/lib/use-swipe";
 import type { ProjectImage } from "@/lib/public-projects";
 
 export default function Gallery({
@@ -22,6 +24,8 @@ export default function Gallery({
 
   const go = (d: number) =>
     setIndex((i) => (i + d + items.length) % items.length);
+
+  const swipe = useSwipe(() => go(1), () => go(-1));
 
   const nav =
     "absolute flex h-12 w-12 items-center justify-center border border-hair bg-ink/80 text-xl text-paper hover:border-gold hover:text-gold";
@@ -61,7 +65,7 @@ export default function Gallery({
         }}
         className="m-auto h-[92dvh] w-[96vw] max-w-none border border-hair bg-ink p-0 backdrop:bg-black/85"
       >
-        <div className="relative h-full w-full">
+        <div {...swipe} className="relative h-full w-full touch-pan-y">
           <Image
             src={items[index].src}
             alt={items[index].alt}
@@ -79,10 +83,20 @@ export default function Gallery({
           </button>
           {items.length > 1 && (
             <>
-              <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className={`${nav} left-3 top-1/2 -translate-y-1/2`}>
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label={labels.prev}
+                className={`${nav} left-3 top-1/2 -translate-y-1/2`}
+              >
                 ‹
               </button>
-              <button type="button" onClick={() => go(1)} aria-label={labels.next} className={`${nav} right-3 top-1/2 -translate-y-1/2`}>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label={labels.next}
+                className={`${nav} right-3 top-1/2 -translate-y-1/2`}
+              >
                 ›
               </button>
             </>

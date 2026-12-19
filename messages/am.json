@@ -21,7 +21,11 @@
     "skip": "ወደ ዋና ይዘት ዝለል",
     "tagline": "በቦታዎ ላይ አሻራችንን እናሳርፍ!",
     "backToTop": "ወደ ላይ ተመለስ",
-    "language": "ቋንቋ"
+    "language": "ቋንቋ",
+    "tabs": "Quick navigation",
+    "callTitle": "Call or message us",
+    "callMain": "Main",
+    "swipe": "Swipe to see more"
   },
   "Footer": {
     "explore": "ገጾች",

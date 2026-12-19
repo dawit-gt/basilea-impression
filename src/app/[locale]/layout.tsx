@@ -1,9 +1,7 @@
-
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Script from "next/script";
 import {
   Cormorant_Garamond,
   Montserrat,
@@ -17,6 +15,7 @@ import { SITE_URL } from "@/lib/site-url";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileNav from "@/components/MobileNav";
+import { MenuProvider } from "@/components/MenuContext";
 import JsonLd from "@/components/JsonLd";
 import ScrollEffects from "@/components/motion/ScrollEffects";
 import ScrollProgress from "@/components/motion/ScrollProgress";
@@ -81,9 +80,6 @@ export async function generateMetadata({
   };
 }
 
-const MOTION_SCRIPT =
-  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('motion-ok')}catch(e){}";
-
 export default async function LocaleLayout({
   children,
   params,
@@ -101,26 +97,22 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      suppressHydrationWarning
       className={`${cormorant.variable} ${montserrat.variable} ${notoSerifEthiopic.variable} ${notoSansEthiopic.variable}`}
     >
-      <body className="pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
-        <Script
-          id="motion-script"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }}
-        />
+      <body className="site pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
         <NextIntlClientProvider>
-          <a
-            href="#main"
-            className="absolute left-2 top-2 z-[100] -translate-y-20 bg-gold px-4 py-2 text-ink focus:translate-y-0"
-          >
-            {t("skip")}
-          </a>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <MobileNav />
+          <MenuProvider>
+            <a
+              href="#main"
+              className="absolute left-2 top-2 z-[100] -translate-y-20 bg-gold px-4 py-2 text-ink focus:translate-y-0"
+            >
+              {t("skip")}
+            </a>
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+            <MobileNav />
+          </MenuProvider>
           <ScrollProgress />
           <ScrollEffects />
           <BackToTop />

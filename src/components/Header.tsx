@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { NAV } from "@/lib/site";
+import { useMenu } from "./MenuContext";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Header() {
@@ -12,6 +13,7 @@ export default function Header() {
   const nav = useTranslations("Nav");
   const c = useTranslations("Common");
   const pathname = usePathname();
+  const { open, toggle, close } = useMenu();
 
   const isActive = (href: string) =>
     href === "/"
@@ -35,22 +37,28 @@ export default function Header() {
     };
   }, []);
 
+  const bar =
+    "absolute left-0 h-0.5 w-5 bg-current transition-all duration-300";
+
   return (
     <header
       className={`sticky top-0 z-50 border-b border-hair transition-all duration-300 ${
-        scrolled
-          ? "bg-ink/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
-          : "bg-ink"
+        open
+          ? "bg-ink"
+          : scrolled
+            ? "bg-ink/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
+            : "bg-ink"
       }`}
     >
       <div
-        className={`mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 transition-all duration-300 sm:px-5 lg:gap-4 lg:px-12 ${
+        className={`mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-4 transition-all duration-300 sm:gap-3 sm:px-5 lg:gap-4 lg:px-12 ${
           scrolled ? "py-2 lg:py-2.5" : "py-3 lg:py-4"
         }`}
       >
         <Link
           href="/"
           aria-label="Basilea Impressions"
+          onClick={close}
           className="flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3"
         >
           <Image
@@ -61,7 +69,7 @@ export default function Header() {
             priority
             className="h-8 w-auto shrink-0 sm:h-9"
           />
-          <span className="block">
+          <span className="hidden min-[360px]:block">
             <b className="block font-serif text-xl font-semibold leading-none tracking-[0.06em] text-gold sm:text-2xl">
               BASILEA
             </b>
@@ -100,7 +108,27 @@ export default function Header() {
           </Link>
         </nav>
 
-        <LanguageSwitcher />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? c("close") : c("menu")}
+            onClick={toggle}
+            className="flex h-11 w-11 items-center justify-center border border-gold text-gold lg:hidden"
+          >
+            <span aria-hidden="true" className="relative block h-3.5 w-5">
+              <span className={`${bar} ${open ? "top-[6px] rotate-45" : "top-0"}`} />
+              <span
+                className={`${bar} top-[6px] ${open ? "opacity-0" : "opacity-100"}`}
+              />
+              <span
+                className={`${bar} ${open ? "top-[6px] -rotate-45" : "top-3"}`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
     </header>
   );

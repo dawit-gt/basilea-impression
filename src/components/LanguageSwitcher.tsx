@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -56,7 +57,7 @@ export default function LanguageSwitcher() {
             aria-pressed={active}
             title={o.name}
             onClick={() => choose(o.code)}
-            className={`relative z-10 h-10 w-10 text-[11px] font-semibold transition-colors duration-300 sm:w-[46px] sm:text-xs ${
+            className={`relative z-10 h-10 w-9 text-[11px] font-semibold transition-colors duration-300 sm:w-[46px] sm:text-xs ${
               active ? "text-ink" : "text-soft hover:text-gold"
             }`}
           >

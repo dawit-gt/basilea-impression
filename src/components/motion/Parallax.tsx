@@ -18,7 +18,7 @@ export default function Parallax({
     const el = ref.current;
     const frame = el?.parentElement;
     if (!el || !frame) return;
-    if (!document.documentElement.classList.contains("motion-ok")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(min-width: 768px)").matches) return;
 
     let raf = 0;

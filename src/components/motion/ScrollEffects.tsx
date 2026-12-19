@@ -7,9 +7,14 @@ export default function ScrollEffects() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!document.documentElement.classList.contains("motion-ok")) return;
-
     const show = (el: Element) => el.classList.add("is-visible");
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) {
+      // No animation: make sure everything is visible
+      document.querySelectorAll("[data-reveal]").forEach(show);
+      return;
+    }
 
     const io = new IntersectionObserver(
       (entries) => {

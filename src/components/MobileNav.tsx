@@ -6,62 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
 import { useSwipe } from "@/lib/use-swipe";
-
-function Icon({ children }: { children: React.ReactNode }) {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="square"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
-}
-
-const ICON = {
-  home: (
-    <Icon>
-      <path d="M3 11.5 12 4l9 7.5" />
-      <path d="M5.5 10v9.5h13V10" />
-    </Icon>
-  ),
-  projects: (
-    <Icon>
-      <rect x="3.5" y="3.5" width="7" height="7" />
-      <rect x="13.5" y="3.5" width="7" height="7" />
-      <rect x="3.5" y="13.5" width="7" height="7" />
-      <rect x="13.5" y="13.5" width="7" height="7" />
-    </Icon>
-  ),
-  showcase: (
-    <Icon>
-      <rect x="3" y="4.5" width="18" height="15" />
-      <circle cx="9" cy="10" r="1.6" />
-      <path d="M3 17l5.5-5 4 3.5 3-2.5L21 17" />
-    </Icon>
-  ),
-  call: (
-    <Icon>
-      <path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" />
-    </Icon>
-  ),
-  menu: (
-    <Icon>
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </Icon>
-  ),
-  close: (
-    <Icon>
-      <path d="M5 5l14 14M19 5 5 19" />
-    </Icon>
-  ),
-};
+import { useMenu } from "./MenuContext";
 
 /** Pulses while the next page is loading (slow connections) */
 function Pending({
@@ -79,20 +24,28 @@ function Pending({
   );
 }
 
-const tab =
-  "relative flex min-h-[56px] w-full flex-col items-center justify-center px-1 text-xs font-medium transition-colors";
-const tabInner = "flex max-w-full flex-col items-center gap-1";
-const mark =
-  "before:absolute before:inset-x-5 before:top-0 before:h-0.5 before:bg-gold";
+function PhoneIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="square"
+      aria-hidden="true"
+    >
+      <path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" />
+    </svg>
+  );
+}
 
 export default function MobileNav() {
   const nav = useTranslations("Nav");
   const c = useTranslations("Common");
   const pathname = usePathname();
-
-  // The menu stays open until the page actually changes
-  const [menuAt, setMenuAt] = useState<string | null>(null);
-  const menuOpen = menuAt !== null && menuAt === pathname;
+  const { open: menuOpen, close } = useMenu();
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [dragY, setDragY] = useState(0);
@@ -101,10 +54,7 @@ export default function MobileNav() {
   const startY = useRef<number | null>(null);
 
   // Swipe right on the menu to close it
-  const menuSwipe = useSwipe(
-    () => {},
-    () => setMenuAt(null),
-  );
+  const menuSwipe = useSwipe(() => {}, close);
 
   const isActive = (href: string) =>
     href === "/"
@@ -121,7 +71,7 @@ export default function MobileNav() {
   // Tapping the page you are already on just closes the menu
   const goTo = (href: string) => {
     buzz();
-    if (href === pathname) setMenuAt(null);
+    if (href === pathname) close();
   };
 
   // Lock page scroll while the menu or the sheet is open
@@ -131,7 +81,7 @@ export default function MobileNav() {
     else delete document.body.dataset.menu;
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuAt(null);
+      if (e.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -139,19 +89,19 @@ export default function MobileNav() {
       document.body.style.overflow = "";
       delete document.body.dataset.menu;
     };
-  }, [menuOpen, sheetOpen]);
+  }, [menuOpen, sheetOpen, close]);
 
   // Close the menu if the screen becomes wide (a tablet is rotated)
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
-      if (mq.matches) setMenuAt(null);
+      if (mq.matches) close();
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [close]);
 
-  // Hide the bar while the on-screen keyboard is in use
+  // Hide the floating buttons while the on-screen keyboard is in use
   useEffect(() => {
     const isField = (t: EventTarget | null) =>
       t instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
@@ -172,7 +122,7 @@ export default function MobileNav() {
 
   function openSheet() {
     buzz();
-    setMenuAt(null);
+    close();
     setSheetOpen(true);
     sheetRef.current?.showModal();
   }
@@ -183,7 +133,7 @@ export default function MobileNav() {
       <div
         id="mobile-menu"
         {...menuSwipe}
-        className={`fixed inset-0 z-40 flex touch-pan-y flex-col overflow-y-auto overscroll-contain bg-ink px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-24 transition-[transform,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 flex touch-pan-y flex-col overflow-y-auto overscroll-contain bg-ink px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24 transition-[transform,visibility] duration-300 lg:hidden ${
           menuOpen ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
@@ -255,86 +205,17 @@ export default function MobileNav() {
         </div>
       </div>
 
-      {/* Bottom tab bar */}
-      <nav
-        aria-label={c("tabs")}
-        className="bottom-bar fixed inset-x-0 bottom-0 z-[55] border-t border-hair bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      {/* Floating Call button: bottom-left, so the bottom-right stays free */}
+      <button
+        type="button"
+        onClick={openSheet}
+        aria-haspopup="dialog"
+        aria-expanded={sheetOpen}
+        className="floating fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-3.5 z-[60] flex min-h-12 items-center gap-2 bg-gold px-5 text-xs font-semibold uppercase tracking-[0.18em] text-ink shadow-lg lg:hidden"
       >
-        <ul className="mx-auto grid max-w-[560px] grid-cols-5">
-          <li>
-            <Link
-              href="/"
-              onClick={() => goTo("/")}
-              aria-current={isActive("/") ? "page" : undefined}
-              className={`${tab} ${isActive("/") ? `text-gold ${mark}` : "text-soft"}`}
-            >
-              <Pending className={tabInner}>
-                {ICON.home}
-                <span className="max-w-full truncate">{nav("home")}</span>
-              </Pending>
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/projects"
-              onClick={() => goTo("/projects")}
-              aria-current={isActive("/projects") ? "page" : undefined}
-              className={`${tab} ${isActive("/projects") ? `text-gold ${mark}` : "text-soft"}`}
-            >
-              <Pending className={tabInner}>
-                {ICON.projects}
-                <span className="max-w-full truncate">{nav("projects")}</span>
-              </Pending>
-            </Link>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={openSheet}
-              aria-haspopup="dialog"
-              aria-expanded={sheetOpen}
-              className={`${tab} text-gold`}
-            >
-              <span className={tabInner}>
-                {ICON.call}
-                <span className="max-w-full truncate">{c("call")}</span>
-              </span>
-            </button>
-          </li>
-          <li>
-            <Link
-              href="/showcase"
-              onClick={() => goTo("/showcase")}
-              aria-current={isActive("/showcase") ? "page" : undefined}
-              className={`${tab} ${isActive("/showcase") ? `text-gold ${mark}` : "text-soft"}`}
-            >
-              <Pending className={tabInner}>
-                {ICON.showcase}
-                <span className="max-w-full truncate">{nav("showcase")}</span>
-              </Pending>
-            </Link>
-          </li>
-          <li>
-            <button
-              type="button"
-              onClick={() => {
-                buzz();
-                setMenuAt(menuOpen ? null : pathname);
-              }}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              className={`${tab} ${menuOpen ? `text-gold ${mark}` : "text-soft"}`}
-            >
-              <span className={tabInner}>
-                {menuOpen ? ICON.close : ICON.menu}
-                <span className="max-w-full truncate">
-                  {menuOpen ? c("close") : c("menu")}
-                </span>
-              </span>
-            </button>
-          </li>
-        </ul>
-      </nav>
+        <PhoneIcon />
+        <span>{c("call")}</span>
+      </button>
 
       {/* Call sheet: drag the handle down, tap outside, or press Esc to close */}
       <dialog

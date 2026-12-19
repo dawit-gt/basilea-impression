@@ -192,26 +192,28 @@ dialog {
   }
 }
 
-/* Scroll reveal: only active once a small script adds .motion-ok */
-.motion-ok [data-reveal] {
-  transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--d, 0ms);
-}
-.motion-ok [data-reveal]:not(.is-visible) {
-  opacity: 0;
-  transform: translateY(32px);
-  will-change: opacity, transform;
-}
-.motion-ok [data-reveal="left"]:not(.is-visible) {
-  transform: translateX(-44px);
-}
-.motion-ok [data-reveal="right"]:not(.is-visible) {
-  transform: translateX(44px);
-}
-.motion-ok [data-reveal="zoom"]:not(.is-visible) {
-  transform: scale(0.94);
+/* Scroll reveal: hidden only when scripts run and motion is allowed */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal] {
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(32px);
+    will-change: opacity, transform;
+  }
+  [data-reveal="left"]:not(.is-visible) {
+    transform: translateX(-44px);
+  }
+  [data-reveal="right"]:not(.is-visible) {
+    transform: translateX(44px);
+  }
+  [data-reveal="zoom"]:not(.is-visible) {
+    transform: scale(0.94);
+  }
 }
 
 /* Stagger the children of a grid by column */
@@ -316,9 +318,9 @@ body {
 }
 
 /* On phones, side-slides become a gentle rise: nothing is pushed off-screen */
-@media (max-width: 767px) {
-  .motion-ok [data-reveal="left"]:not(.is-visible),
-  .motion-ok [data-reveal="right"]:not(.is-visible) {
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal="left"]:not(.is-visible),
+  [data-reveal="right"]:not(.is-visible) {
     transform: translateY(28px);
   }
 }

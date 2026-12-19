@@ -54,6 +54,14 @@ export default function ProjectCard({
         {project.summary && (
           <p className="mt-3 line-clamp-3 text-sm text-soft">{project.summary}</p>
         )}
+
+        {/* Touch screens have no hover, so the link cue is always visible there */}
+        <span
+          aria-hidden="true"
+          className="mt-3 hidden min-h-8 items-center border-b border-gold/60 text-xs font-semibold uppercase tracking-[0.2em] text-gold [@media(hover:none)]:inline-flex"
+        >
+          {viewLabel} →
+        </span>
       </Link>
     </article>
   );

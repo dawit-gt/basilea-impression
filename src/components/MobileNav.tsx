@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLinkStatus } from "next/link";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { NAV, SITE } from "@/lib/site";
+import { useSwipe } from "@/lib/use-swipe";
 
 function Icon({ children }: { children: React.ReactNode }) {
   return (
@@ -61,8 +63,25 @@ const ICON = {
   ),
 };
 
+/** Pulses while the next page is loading (slow connections) */
+function Pending({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const { pending } = useLinkStatus();
+  return (
+    <span className={`${className} ${pending ? "animate-pulse" : ""}`}>
+      {children}
+    </span>
+  );
+}
+
 const tab =
-  "relative flex min-h-[56px] w-full flex-col items-center justify-center gap-1 px-1 text-xs font-medium transition-colors";
+  "relative flex min-h-[56px] w-full flex-col items-center justify-center px-1 text-xs font-medium transition-colors";
+const tabInner = "flex max-w-full flex-col items-center gap-1";
 const mark =
   "before:absolute before:inset-x-5 before:top-0 before:h-0.5 before:bg-gold";
 
@@ -71,12 +90,21 @@ export default function MobileNav() {
   const c = useTranslations("Common");
   const pathname = usePathname();
 
-  const [menuOpen, setMenuOpen] = useState(false);
+  // The menu stays open until the page actually changes
+  const [menuAt, setMenuAt] = useState<string | null>(null);
+  const menuOpen = menuAt !== null && menuAt === pathname;
+
   const [sheetOpen, setSheetOpen] = useState(false);
   const [dragY, setDragY] = useState(0);
   const [dragging, setDragging] = useState(false);
   const sheetRef = useRef<HTMLDialogElement>(null);
   const startY = useRef<number | null>(null);
+
+  // Swipe right on the menu to close it
+  const menuSwipe = useSwipe(
+    () => {},
+    () => setMenuAt(null),
+  );
 
   const isActive = (href: string) =>
     href === "/"
@@ -90,6 +118,12 @@ export default function MobileNav() {
     } catch {}
   };
 
+  // Tapping the page you are already on just closes the menu
+  const goTo = (href: string) => {
+    buzz();
+    if (href === pathname) setMenuAt(null);
+  };
+
   // Lock page scroll while the menu or the sheet is open
   useEffect(() => {
     document.body.style.overflow = menuOpen || sheetOpen ? "hidden" : "";
@@ -97,7 +131,7 @@ export default function MobileNav() {
     else delete document.body.dataset.menu;
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") setMenuAt(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -111,7 +145,7 @@ export default function MobileNav() {
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
-      if (mq.matches) setMenuOpen(false);
+      if (mq.matches) setMenuAt(null);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -138,55 +172,85 @@ export default function MobileNav() {
 
   function openSheet() {
     buzz();
-    setMenuOpen(false);
+    setMenuAt(null);
     setSheetOpen(true);
     sheetRef.current?.showModal();
   }
-
-  const goTab = () => {
-    buzz();
-    setMenuOpen(false);
-  };
 
   return (
     <>
       {/* Full-screen menu (the header above it stays visible) */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-ink px-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-24 transition-[transform,visibility] duration-300 lg:hidden ${
+        {...menuSwipe}
+        className={`fixed inset-0 z-40 flex touch-pan-y flex-col overflow-y-auto overscroll-contain bg-ink px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-24 transition-[transform,visibility] duration-300 lg:hidden ${
           menuOpen ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
       >
         <nav aria-label={c("menu")}>
-          {NAV.map((n, i) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              onClick={() => setMenuOpen(false)}
-              aria-current={isActive(n.href) ? "page" : undefined}
-              style={{ transitionDelay: menuOpen ? `${120 + i * 50}ms` : "0ms" }}
-              className={`block border-b border-hair py-3 font-serif text-[1.75rem] font-medium transition-all duration-500 sm:text-[2rem] ${
-                isActive(n.href) ? "text-gold" : ""
-              } ${menuOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
-            >
-              {nav(n.key)}
-            </Link>
-          ))}
+          <ul>
+            {NAV.map((n, i) => {
+              const active = isActive(n.href);
+              return (
+                <li
+                  key={n.href}
+                  style={{ transitionDelay: menuOpen ? `${100 + i * 45}ms` : "0ms" }}
+                  className={`transition-all duration-500 ${
+                    menuOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+                  }`}
+                >
+                  <Link
+                    href={n.href}
+                    onClick={() => goTo(n.href)}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex min-h-14 items-center border-b border-hair pl-3 transition-colors active:bg-graphite ${
+                      active
+                        ? "text-gold before:absolute before:inset-y-3 before:left-0 before:w-0.5 before:bg-gold"
+                        : ""
+                    }`}
+                  >
+                    <Pending className="flex w-full items-center gap-4">
+                      <span className="w-6 shrink-0 text-xs font-semibold tracking-[0.15em] text-gold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="menu-title flex-1 font-serif font-medium">
+                        {nav(n.key)}
+                      </span>
+                      <span aria-hidden="true" className="pr-1 text-xl text-gold">
+                        ›
+                      </span>
+                    </Pending>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
         <div className="mt-auto space-y-4 pt-8">
           <Link
             href="/contact"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => goTo("/contact")}
             className="btn-shine flex min-h-12 items-center justify-center bg-gold text-xs font-semibold uppercase tracking-[0.2em] text-ink"
           >
-            {c("startProject")}
+            <Pending>{c("startProject")}</Pending>
           </Link>
-          <div className="flex flex-wrap gap-x-6 text-sm text-silver">
-            <a href={SITE.whatsapp} className="flex min-h-11 items-center">WhatsApp</a>
-            <a href={SITE.telegram} className="flex min-h-11 items-center">Telegram</a>
-            <a href={SITE.instagram} className="flex min-h-11 items-center">Instagram</a>
-            <a href={SITE.tiktok} className="flex min-h-11 items-center">TikTok</a>
+          <div className="flex flex-wrap gap-2">
+            {[
+              ["WhatsApp", SITE.whatsapp],
+              ["Telegram", SITE.telegram],
+              ["Instagram", SITE.instagram],
+              ["TikTok", SITE.tiktok],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                className="inline-flex min-h-11 items-center gap-2 border border-gold/60 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-gold active:bg-gold active:text-ink"
+              >
+                {label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -200,23 +264,27 @@ export default function MobileNav() {
           <li>
             <Link
               href="/"
-              onClick={goTab}
+              onClick={() => goTo("/")}
               aria-current={isActive("/") ? "page" : undefined}
               className={`${tab} ${isActive("/") ? `text-gold ${mark}` : "text-soft"}`}
             >
-              {ICON.home}
-              <span className="max-w-full truncate">{nav("home")}</span>
+              <Pending className={tabInner}>
+                {ICON.home}
+                <span className="max-w-full truncate">{nav("home")}</span>
+              </Pending>
             </Link>
           </li>
           <li>
             <Link
               href="/projects"
-              onClick={goTab}
+              onClick={() => goTo("/projects")}
               aria-current={isActive("/projects") ? "page" : undefined}
               className={`${tab} ${isActive("/projects") ? `text-gold ${mark}` : "text-soft"}`}
             >
-              {ICON.projects}
-              <span className="max-w-full truncate">{nav("projects")}</span>
+              <Pending className={tabInner}>
+                {ICON.projects}
+                <span className="max-w-full truncate">{nav("projects")}</span>
+              </Pending>
             </Link>
           </li>
           <li>
@@ -227,19 +295,23 @@ export default function MobileNav() {
               aria-expanded={sheetOpen}
               className={`${tab} text-gold`}
             >
-              {ICON.call}
-              <span className="max-w-full truncate">{c("call")}</span>
+              <span className={tabInner}>
+                {ICON.call}
+                <span className="max-w-full truncate">{c("call")}</span>
+              </span>
             </button>
           </li>
           <li>
             <Link
               href="/showcase"
-              onClick={goTab}
+              onClick={() => goTo("/showcase")}
               aria-current={isActive("/showcase") ? "page" : undefined}
               className={`${tab} ${isActive("/showcase") ? `text-gold ${mark}` : "text-soft"}`}
             >
-              {ICON.showcase}
-              <span className="max-w-full truncate">{nav("showcase")}</span>
+              <Pending className={tabInner}>
+                {ICON.showcase}
+                <span className="max-w-full truncate">{nav("showcase")}</span>
+              </Pending>
             </Link>
           </li>
           <li>
@@ -247,15 +319,17 @@ export default function MobileNav() {
               type="button"
               onClick={() => {
                 buzz();
-                setMenuOpen(!menuOpen);
+                setMenuAt(menuOpen ? null : pathname);
               }}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               className={`${tab} ${menuOpen ? `text-gold ${mark}` : "text-soft"}`}
             >
-              {menuOpen ? ICON.close : ICON.menu}
-              <span className="max-w-full truncate">
-                {menuOpen ? c("close") : c("menu")}
+              <span className={tabInner}>
+                {menuOpen ? ICON.close : ICON.menu}
+                <span className="max-w-full truncate">
+                  {menuOpen ? c("close") : c("menu")}
+                </span>
               </span>
             </button>
           </li>
@@ -310,7 +384,7 @@ export default function MobileNav() {
               aria-hidden="true"
               className="mx-auto mb-3 block h-1 w-10 rounded-full bg-gold/60"
             />
-            <h2 className="font-serif text-2xl">{c("callTitle")}</h2>
+            <h2 className="font-serif">{c("callTitle")}</h2>
           </div>
 
           <ul className="px-5">
@@ -320,7 +394,9 @@ export default function MobileNav() {
                   href={p.href}
                   className="flex min-h-14 items-center justify-between border-b border-hair py-2 text-lg active:text-gold"
                 >
-                  <span>{p.label}</span>
+                  <span className="underline decoration-gold/50 underline-offset-4">
+                    {p.label}
+                  </span>
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
                     {i === 0 ? c("callMain") : c("call")}
                   </span>
@@ -332,15 +408,15 @@ export default function MobileNav() {
           <div className="grid grid-cols-2 gap-3 px-5 pt-5">
             <a
               href={SITE.whatsapp}
-              className="flex min-h-12 items-center justify-center border border-gold text-xs font-semibold uppercase tracking-[0.18em] text-gold"
+              className="flex min-h-12 items-center justify-center gap-2 border border-gold text-xs font-semibold uppercase tracking-[0.18em] text-gold active:bg-gold active:text-ink"
             >
-              WhatsApp
+              WhatsApp <span aria-hidden="true">↗</span>
             </a>
             <a
               href={SITE.telegram}
-              className="flex min-h-12 items-center justify-center border border-gold text-xs font-semibold uppercase tracking-[0.18em] text-gold"
+              className="flex min-h-12 items-center justify-center gap-2 border border-gold text-xs font-semibold uppercase tracking-[0.18em] text-gold active:bg-gold active:text-ink"
             >
-              Telegram
+              Telegram <span aria-hidden="true">↗</span>
             </a>
             <Link
               href="/contact"

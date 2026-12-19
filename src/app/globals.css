@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -327,6 +328,39 @@ body[data-menu="open"] .floating,
 body[data-typing] .floating,
 body[data-typing] .bottom-bar {
   display: none;
+}
+
+/* ───────────── Desktop polish ───────────── */
+
+/* Tailwind v4 gives buttons the plain arrow: bring back the hand */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* No sideways jump when a scrollbar appears */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Crisper light-on-dark text */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Brand-coloured text selection */
+::selection {
+  background: #d0b050;
+  color: #131416;
 }
 
 @media (prefers-reduced-motion: reduce) {

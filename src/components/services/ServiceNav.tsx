@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -32,7 +31,7 @@ export default function ServiceNav({
   return (
     <nav
       aria-label={label}
-      className="sticky top-[63px] z-40 border-y border-hair bg-graphite lg:top-[65px] xl:top-[69px]"
+      className="sticky top-[63px] z-40 border-y border-hair bg-graphite lg:top-[67px] xl:top-[69px]"
     >
       <ul className="mx-auto flex max-w-[1280px] gap-x-8 overflow-x-auto px-5 lg:px-12">
         {items.map((i) => (
@@ -40,7 +39,7 @@ export default function ServiceNav({
             <a
               href={`#${i.id}`}
               aria-current={active === i.id ? "true" : undefined}
-              className={`block border-b-2 py-4 text-xs font-medium uppercase tracking-[0.2em] transition-colors ${
+              className={`block border-b-2 py-4 text-xs font-medium uppercase tracking-[0.2em] transition-colors focus-visible:outline-offset-[-4px] ${
                 active === i.id
                   ? "border-gold text-gold"
                   : "border-transparent text-soft hover:text-gold"

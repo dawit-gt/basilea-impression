@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -62,7 +63,7 @@ export default function HeroSlider({
       <div
         {...swipe}
         aria-live={running ? "off" : "polite"}
-        className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden border border-gold/60 bg-graphite sm:aspect-[4/5]"
+        className="relative aspect-[4/3] w-full touch-pan-y overflow-hidden border border-gold/60 bg-graphite sm:aspect-[4/5] lg:max-h-[70vh]"
       >
         {images.map((img, n) => (
           <div

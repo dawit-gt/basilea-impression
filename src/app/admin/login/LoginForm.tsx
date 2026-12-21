@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useActionState } from "react";
@@ -23,6 +24,9 @@ export default function LoginForm() {
           name="email"
           type="email"
           autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           required
           className={input}
         />

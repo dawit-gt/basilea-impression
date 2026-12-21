@@ -4,6 +4,9 @@ import { createClient } from "@supabase/supabase-js";
 export const MIN_PASSWORD = 12;
 
 export function passwordProblem(pw: string): string | null {
+  if (pw !== pw.trim()) {
+    return "Remove the spaces at the start or end of the password.";
+  }
   if (pw.length < MIN_PASSWORD) {
     return `Use at least ${MIN_PASSWORD} characters.`;
   }
